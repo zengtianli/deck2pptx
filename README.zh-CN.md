@@ -4,7 +4,7 @@
 
 把 HTML 演示稿（比如 AI 做的）转成可以编辑的 PowerPoint 文件，再把文件读回来，核对页数和文字齐不齐。图片和版面要你自己看一遍。
 
-    npx github:zengtianli/deck2pptx deck.html
+    npx deck2pptx deck.html
 
 转换本身由 [dom-to-pptx](https://github.com/atharva9167j/dom-to-pptx) 完成（作者 Atharva Dharmendra Jagtap 及贡献者，MIT 许可），它负责把网页元素变成 PowerPoint 对象。deck2pptx 做的是前后的事：找齐每一页（包括翻到才显示的页），处理 PowerPoint 画不出来的背景，最后核对结果。
 
@@ -18,9 +18,9 @@
 
 需要 Node.js 20 以上，以及 Chrome、Edge 或 Chromium。不会另外下载浏览器。装在不常见的位置时，设环境变量 `CHROME_PATH`。
 
-    npx github:zengtianli/deck2pptx deck.html                         # 在原稿旁边生成 deck.pptx
-    npx github:zengtianli/deck2pptx https://example.com/deck -o out.pptx
-    npx github:zengtianli/deck2pptx deck.html --selector ".page"      # 找不到页时，指明哪个元素是一页
+    npx deck2pptx deck.html                         # 在原稿旁边生成 deck.pptx
+    npx deck2pptx https://example.com/deck -o out.pptx
+    npx deck2pptx deck.html --selector ".page"      # 找不到页时，指明哪个元素是一页
 
 | 选项 | |
 |---|---|

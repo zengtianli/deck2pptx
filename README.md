@@ -5,7 +5,7 @@
 Turns an HTML slide deck, such as one made by an AI assistant, into a PowerPoint file you can edit. Then it reads the
 file back and checks that every slide and its words are there. Pictures and layout need a look from you.
 
-    npx github:zengtianli/deck2pptx deck.html
+    npx deck2pptx deck.html
 
 The conversion itself is done by [dom-to-pptx](https://github.com/atharva9167j/dom-to-pptx) by Atharva Dharmendra Jagtap
 and contributors (MIT), which turns web page elements into PowerPoint objects. deck2pptx adds the steps around it: it
@@ -25,9 +25,9 @@ the words in each deck. Pictures and layout are close, not identical.
 Needs Node.js 20 or newer, and Chrome, Edge or Chromium. No browser is downloaded. If yours is in an
 unusual place, set `CHROME_PATH`.
 
-    npx github:zengtianli/deck2pptx deck.html                         # writes deck.pptx next to the deck
-    npx github:zengtianli/deck2pptx https://example.com/deck -o out.pptx
-    npx github:zengtianli/deck2pptx deck.html --selector ".page"      # if the slides are not found
+    npx deck2pptx deck.html                         # writes deck.pptx next to the deck
+    npx deck2pptx https://example.com/deck -o out.pptx
+    npx deck2pptx deck.html --selector ".page"      # if the slides are not found
 
 | Option | |
 |---|---|

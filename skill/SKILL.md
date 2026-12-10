@@ -10,7 +10,7 @@ Needs Node.js 20+ and an installed Chrome, Edge or Chromium.
 ## Run
 
 ```sh
-npx github:zengtianli/deck2pptx deck.html -o deck.pptx --json
+npx deck2pptx deck.html -o deck.pptx --json
 ```
 
 It prints one JSON object on stdout. It never replaces an existing file without `--force`; ask before adding that.
