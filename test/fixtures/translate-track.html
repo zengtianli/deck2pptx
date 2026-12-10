@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Mechanism: one wide row moved sideways with translateX; presses during the move are ignored. -->
+<html lang="en"><head><meta charset="utf-8"><title>Harbour walk</title><style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;height:100%}
+#track{position:fixed;inset:0;display:flex;width:500vw;height:100vh;transition:transform .8s ease-in-out}
+#track>section{flex:0 0 100vw;height:100vh;padding:10vh 9vw;font-family:Verdana,sans-serif;background:#e8f1f0;color:#113a38}
+#track>section.deep{background:#113a38;color:#e8f1f0}
+h1{font-size:5vw;margin:0 0 4vh}h2{font-size:3.4vw;margin:0 0 4vh}p{font-size:1.7vw;line-height:1.5;max-width:60vw}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+#dots{position:fixed;bottom:20px;left:50%;display:flex;gap:8px;transform:translateX(-50%)}#dots button{width:12px;height:12px;border:0;border-radius:50%;background:#7aa;padding:0}
+</style></head><body><div id="track">
+<section class="slide deep"><h1>Harbour walk</h1><p>Two kilometres, five stops.</p></section>
+<section class="slide"><h2>The lighthouse</h2><div class="two"><p>Built in 1887 from local granite.</p><p>Open on weekends from ten to four.</p></div></section>
+<section class="slide"><h2>Fish market</h2><p>Arrive before seven to see the auction.</p></section>
+<section class="slide deep"><h2>Rope factory</h2><p>The longest room in town: 320 metres.</p></section>
+<section class="slide"><h2>Ferry home</h2><p>Every twenty minutes until midnight.</p></section>
+</div><div id="dots"></div><script>
+const t=document.getElementById('track'),n=5;let i=0,busy=false;
+function go(x){if(busy)return;i=Math.max(0,Math.min(n-1,x));t.style.transform='translateX('+(-100*i)+'vw)';busy=true;setTimeout(()=>busy=false,700)}
+for(let k=0;k<n;k++){const b=document.createElement('button');b.onclick=()=>go(k);dots.append(b)}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+</script></body></html>

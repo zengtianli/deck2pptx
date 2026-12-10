@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Mechanism: Chinese, Japanese and Korean text set in a Latin webfont stack, as AI-made decks usually are. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><title>一杯茶</title><style>
+body{margin:0;background:#f6f5ef;overflow:hidden;font-family:Inter,Georgia,serif;color:#27331f}
+.slide{position:absolute;inset:0;padding:14vh 10vw;box-sizing:border-box;display:none}.slide.active{display:block}
+h1{font-size:88px;font-weight:600;margin:0 0 36px}p{font-size:36px;line-height:1.7;margin:0 0 18px}
+</style></head><body>
+<section class="slide active"><h1>一杯茶的时间</h1><p>水温八十五度，浸泡三分钟。</p><p>Green tea 每杯 3 克，可以冲泡两次。</p></section>
+<section class="slide" lang="ja"><h1>お茶の時間</h1><p>お湯は八十度まで冷ましてから注ぎます。</p></section>
+<section class="slide" lang="ko"><h1>차 한 잔의 시간</h1><p>물을 끓인 뒤 잠시 식혀 주세요.</p></section>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;i=Math.max(0,Math.min(2,i));s.forEach((x,k)=>x.classList.toggle('active',k===i))});
+</script></body></html>

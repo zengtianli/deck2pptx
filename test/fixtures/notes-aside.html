@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Mechanism: speaker notes inside the slide: an aside.notes element (slides 1 and 2) and a data-notes attribute (slide 3). -->
+<html lang="en"><head><meta charset="utf-8"><title>Compost</title><style>
+body{margin:0;background:#f7fee7;overflow:hidden;font-family:Arial,sans-serif;color:#1a2e05}
+.slide{position:absolute;inset:0;padding:14vh 10vw;box-sizing:border-box;display:none}.slide.active{display:block}
+h1{font-size:84px;margin:0 0 30px}p{font-size:36px;margin:0}aside.notes{display:none}
+</style></head><body>
+<section class="slide active"><h1>Compost</h1><p>Waste in, soil out.</p><aside class="notes">Pass the jar of soil around the room.</aside></section>
+<section class="slide"><h1>Green and brown</h1><p>One part kitchen, two parts leaves.</p><aside class="notes"><p>Ask who has a garden.</p><p>Mention the smell only if asked.</p></aside></section>
+<section class="slide" data-notes="Finish before the bell."><h1>Wait a season</h1><p>Turn it once a month.</p></section>
+<section class="slide"><h1>Questions</h1><p>There are no notes here.</p></section>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;i=Math.max(0,Math.min(3,i));s.forEach((x,k)=>x.classList.toggle('active',k===i))});
+</script></body></html>

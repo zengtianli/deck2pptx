@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Mechanism: an absolute stack where every slide is painted all the time; only z-index brings one to the front. -->
+<html lang="en"><head><meta charset="utf-8"><title>Repair cafe</title><style>
+body{margin:0;background:#222;overflow:hidden}.deck{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;box-sizing:border-box;padding:110px 130px;font-family:Arial,sans-serif;background:#ffffff;color:#202020;border-top:24px solid #c2410c}
+.slide.active{z-index:10}
+h1{font-size:80px;margin:0 0 30px}p{font-size:34px;margin:0 0 20px}.num{position:absolute;right:130px;bottom:60px;font-size:22px;color:#777}
+</style></head><body><div class="deck">
+<div class="slide active"><h1>Repair cafe</h1><p>Bring it broken, take it home working.</p><span class="num">A</span></div>
+<div class="slide"><h1>Toasters first</h1><p>Nine out of ten need only a new fuse.</p><span class="num">B</span></div>
+<div class="slide"><h1>Volunteers wanted</h1><p>Sewing, soldering and patience.</p><span class="num">C</span></div>
+</div><script>
+const q=[...document.querySelectorAll('.slide')];let c=0;
+addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown')c++;else if(e.key==='ArrowUp')c--;else return;c=Math.max(0,Math.min(q.length-1,c));q.forEach((x,i)=>x.classList.toggle('active',i===c))});
+</script></body></html>

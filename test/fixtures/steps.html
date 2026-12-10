@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Mechanism: step reveals. The right arrow first shows the hidden parts of a slide one by one, then moves on. -->
+<html lang="en"><head><meta charset="utf-8"><title>First aid</title><style>
+body{margin:0;background:#fff;overflow:hidden;font-family:Arial,sans-serif;color:#111827}
+.slide{display:none;position:absolute;inset:0;padding:12vh 10vw;box-sizing:border-box}.slide.active{display:block}
+h1{font-size:76px;margin:0 0 40px;color:#b91c1c}li,p{font-size:36px;line-height:1.7}.step{opacity:0;visibility:hidden;transition:opacity .3s}.step.shown{opacity:1;visibility:visible}
+</style></head><body>
+<section class="slide active"><h1>First aid in four steps</h1><p>Read it once, remember it for years.</p></section>
+<section class="slide"><h1>Check</h1><ol><li class="step">Is the place safe for you?</li><li class="step">Speak loudly and tap the shoulder.</li><li class="step">Look for breathing.</li></ol></section>
+<section class="slide"><h1>Call</h1><p>Shout for help.</p><p class="step">Dial the emergency number.</p></section>
+<section class="slide"><h1>Press</h1><p class="step">Hard and fast, in the middle of the chest.</p><p class="step">Do not stop until help arrives.</p></section>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){const n=s[i].querySelector('.step:not(.shown)');if(n){n.classList.add('shown');return}i=Math.min(s.length-1,i+1)}else if(e.key==='ArrowLeft')i=Math.max(0,i-1);else return;s.forEach((x,k)=>x.classList.toggle('active',k===i))});
+</script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Mechanism: display:none on every slide but the current one. Traps: the key handler is registered twice, so one press
+     moves two slides; a help box and a phone-only line are hidden for good and must stay out of the result. -->
+<html lang="en"><head><meta charset="utf-8"><title>Bread at home</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3efe6;font-family:Georgia,serif;color:#33261a}
+.slide{display:none;width:100vw;height:100vh;padding:7vh 8vw}
+.slide.active{display:grid;grid-template-rows:auto 1fr;gap:5vh}
+h1{font-size:72px;margin:0}h2{font-size:56px;margin:0}p,li,td{font-size:30px;line-height:1.5}
+table{border-collapse:collapse}td{border-bottom:2px solid #c9b797;padding:12px 40px 12px 0}
+.phone-only{display:none}
+.controls{position:fixed;right:30px;bottom:24px;display:flex;gap:10px;align-items:center;z-index:50}
+.help{display:none;position:fixed;inset:20%;background:#fff}
+</style></head><body>
+<main>
+<section class="slide active"><h1>Bread at home</h1><p>Four ingredients, one evening, <em>no machine</em>.</p></section>
+<section class="slide"><h2>What goes in</h2><table><tr><td>Flour</td><td>500 g</td></tr><tr><td>Water</td><td>350 g</td></tr><tr><td>Salt</td><td>10 g</td></tr><tr><td>Yeast</td><td>2 g</td></tr></table></section>
+<section class="slide"><h2>Overnight rise</h2><div><p>Cover the bowl and leave it on the counter for twelve hours.</p><p class="phone-only">Swipe for the timer</p></div></section>
+<section class="slide"><h2>Into the oven</h2><ul><li>Heat the pot to 240 degrees</li><li>Bake thirty minutes with the lid on</li><li>Bake fifteen more without it</li></ul></section>
+<section class="slide"><h2>Cool before cutting</h2><p>One hour on a rack. The crumb is still setting.</p></section>
+</main>
+<nav class="controls"><button id="back">Previous</button><span id="count">1 / 5</span><button id="fwd">Next</button></nav>
+<div class="help">Keyboard shortcuts</div>
+<script>
+const all=[...document.querySelectorAll('.slide')];let at=0;
+function show(n){at=Math.max(0,Math.min(all.length-1,n));all.forEach((s,i)=>s.classList.toggle('active',i===at));document.getElementById('count').textContent=(at+1)+' / '+all.length}
+const onKey=e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
+window.addEventListener('keydown',onKey,true);document.addEventListener('keydown',onKey,true);
+back.onclick=()=>show(at-1);fwd.onclick=()=>show(at+1);
+</script></body></html>

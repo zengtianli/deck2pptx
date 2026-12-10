@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Mechanism: full-height sections in a scroll-snap container; content fades in when a section scrolls into view. -->
+<html lang="en"><head><meta charset="utf-8"><title>Bees in the city</title><style>
+*{box-sizing:border-box}html{scroll-snap-type:y mandatory;scroll-behavior:smooth}body{margin:0;font-family:"Trebuchet MS",sans-serif}
+section{height:100vh;scroll-snap-align:start;padding:12vh 10vw;background:#fff6d8;color:#3a2c00}
+section:nth-of-type(even){background:#3a2c00;color:#fff6d8}
+h1{font-size:84px;margin:0 0 24px}h2{font-size:60px;margin:0 0 24px}p{font-size:32px;line-height:1.5;max-width:1200px;margin:0 0 16px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.seen .reveal{opacity:1;transform:none}.reveal+.reveal{transition-delay:.15s}
+#bar{position:fixed;left:0;top:0;height:5px;background:#d90;width:0}
+</style></head><body><div id="bar"></div>
+<section><h1 class="reveal">Bees in the city</h1><p class="reveal">Why rooftops make good homes for hives.</p></section>
+<section><h2 class="reveal">More flowers than fields</h2><p class="reveal">Balconies bloom from March to October.</p></section>
+<section><h2 class="reveal">Fewer sprays</h2><p class="reveal">Parks stopped using pesticides in 2009.</p></section>
+<section><h2 class="reveal">Start with one hive</h2><p class="reveal">Ask your neighbours first.</p></section>
+<script>
+const s=[...document.querySelectorAll('section')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen')}),{threshold:.4});s.forEach(x=>io.observe(x));
+addEventListener('scroll',()=>bar.style.width=100*scrollY/(document.body.scrollHeight-innerHeight)+'%');
+</script></body></html>

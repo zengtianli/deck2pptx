@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Mechanism: drawings that are moved by their own style (absolute, margins, a transform), pictures sized by CSS among
+     words, padding on a slide without box-sizing, a space after a styled word on the line after a <br>. -->
+<html lang="en"><head><meta charset="utf-8"><title>Harbour tides</title><style>
+body{margin:0;background:#fff;color:#123}
+.slide{position:absolute;left:0;top:0;width:1680px;height:920px;padding:80px 120px;display:none;background:#fff;overflow:hidden}
+.slide.active{display:block}
+h1{font:700 64px Arial;margin:0}p{font:400 30px Arial}
+.ruled{position:relative}.rule{position:absolute;left:0;right:0;top:80px;height:4px;background:#c33}
+.far{position:absolute;top:600px;right:100px;width:200px;height:120px}
+.middle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:160px;height:160px}
+.auto{display:block;margin:30px auto;width:240px;height:100px}
+.word svg{width:56px;height:42px}
+</style></head><body>
+<section class="slide active"><h1>Harbour tides</h1>
+<svg class="far" viewBox="0 0 200 120"><rect width="200" height="120" fill="#0a0"/></svg>
+<svg class="middle" viewBox="0 0 160 160"><circle cx="80" cy="80" r="80" fill="#00c"/></svg>
+<svg class="auto" viewBox="0 0 240 100"><rect width="240" height="100" fill="#c0c"/></svg></section>
+<section class="slide"><h1>Small signs</h1><div class="rule"></div>
+<p class="word"><svg viewBox="0 0 56 42"><rect width="56" height="42" fill="#e80"/></svg> Low water at noon</p>
+<p>High water<br><b>twice a</b> day, always.</p></section>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;i=Math.max(0,Math.min(s.length-1,i));s.forEach((x,k)=>x.classList.toggle('active',k===i))});
+</script></body></html>

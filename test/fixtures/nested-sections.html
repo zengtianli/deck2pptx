@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Mechanism: the nested-section layout used by reveal.js: a section may hold a column of sections, each one a slide.
+     The right arrow skips the column; space visits everything. Written from scratch, no reveal.js code. -->
+<html lang="en"><head><meta charset="utf-8"><title>Bicycle lanes</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#10231c}.reveal{width:100%;height:100%;position:relative;font-family:Arial,sans-serif;color:#eafff5}
+.slides{position:absolute;left:50%;top:50%;width:960px;height:700px;transform:translate(-50%,-50%) scale(1.5)}
+.slides section{position:absolute;width:100%;display:none;text-align:center}.slides section.present{display:block;top:30%}.slides section.stack.present{top:0;height:100%}
+h1{font-size:60px;margin:0 0 16px}h2{font-size:44px;margin:0 0 16px}p{font-size:24px;margin:0 0 10px}
+.controls{position:fixed;right:20px;bottom:20px;color:#7fb}
+</style></head><body><div class="reveal"><div class="slides">
+<section class="present"><h1>Bicycle lanes</h1><p>A plan for the old town.</p></section>
+<section class="stack"><section><h2>Where we are</h2><p>Four kilometres, mostly paint.</p></section><section><h2>What we heard</h2><p>Two hundred letters in one month.</p></section><section><h2>What we measured</h2><p>Cars pass at less than a metre.</p></section></section>
+<section><h2>What comes next</h2><p>Build the river route first.</p></section>
+</div><aside class="controls">Use the space bar</aside></div><script>
+const top_=[...document.querySelectorAll('.slides>section')],flat=top_.flatMap(s=>{const v=[...s.querySelectorAll(':scope>section')];return v.length?v:[s]});let i=0;
+function show(n){i=Math.max(0,Math.min(flat.length-1,n));document.querySelectorAll('.slides section').forEach(s=>s.classList.remove('present'));flat[i].classList.add('present');const p=flat[i].parentElement;if(p.matches('section'))p.classList.add('present')}
+const col=n=>top_.findIndex(s=>s===flat[n]||s.contains(flat[n]));
+addEventListener('keydown',e=>{if(e.key===' ')show(i+1);if(e.key==='ArrowRight'){const c=col(i);const t=flat.findIndex((_,n)=>col(n)>c);if(t>=0)show(t)}if(e.key==='ArrowLeft')show(i-1)});
+</script></body></html>

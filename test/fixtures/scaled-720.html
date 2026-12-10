@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Mechanism: a fixed 1280x720 stage scaled to the window with a CSS transform and centred. -->
+<html lang="en"><head><meta charset="utf-8"><title>Small theatre</title><style>
+body{margin:0;background:#000;overflow:hidden}#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:#faf5ff;overflow:hidden}
+.slide{position:absolute;inset:0;width:1280px;height:720px;padding:80px 90px;box-sizing:border-box;font-family:Arial,sans-serif;color:#3b0764;background:#faf5ff;visibility:hidden}.slide.active{visibility:visible}
+h1{font-size:64px;line-height:1.1;margin:0 0 24px}p{font-size:26px;margin:0 0 14px}
+</style></head><body><div id="stage">
+<section class="slide active"><h1>Small theatre</h1><p>Sixty seats and a borrowed piano.</p></section>
+<section class="slide"><h1>Ticket prices</h1><p>Twelve for adults, six for children.</p></section>
+<section class="slide"><h1>Opening night</h1><p>The first Friday of May.</p></section>
+</div><script>
+const st=document.getElementById('stage'),s=[...document.querySelectorAll('.slide')];let i=0;
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-720*k)/2}px) scale(${k})`}fit();addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;i=Math.max(0,Math.min(2,i));s.forEach((x,k)=>x.classList.toggle('active',k===i))});
+</script></body></html>

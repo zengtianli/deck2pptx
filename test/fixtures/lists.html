@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Mechanism: bullet lists in a column only as wide as its longest line, each followed closely by a heading. A stand-in
+     typeface is wider, and must not make a line more. The second list has lines that do turn over. -->
+<html lang="en"><head><meta charset="utf-8"><title>Market garden</title><style>
+body{margin:0;background:#f7f8f2;overflow:hidden;font-family:'No Such Face',Calibri,Arial,sans-serif;color:#243018}
+.slide{position:absolute;inset:0;padding:12vh 8vw;box-sizing:border-box;display:none}.slide.active{display:flex;align-items:flex-start;gap:40px}
+h2{font-size:44px;margin:0 0 12px}ul{font-size:26px;line-height:1.8;padding-left:1.2rem;margin:0 0 10px}li{margin-bottom:.3rem}.narrow{width:420px}
+</style></head><body>
+<section class="slide active"><div><h2>Spring</h2><ul><li><strong>Peas</strong> sow in March · 4 rows</li><li><strong>Radish</strong> every two weeks until June</li><li><strong>Spinach</strong> in the shade</li></ul><h2>Summer</h2><ul><li>Beans and more beans</li><li>Courgettes, two plants at most</li></ul></div></section>
+<section class="slide"><div class="narrow"><h2>Autumn</h2><ul><li>Lift the potatoes on a dry day and leave them out</li><li>Garlic goes in before the first hard frost</li></ul><h2>Winter</h2></div></section>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;function enter(){}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;i=Math.max(0,Math.min(s.length-1,i));s.forEach((x,k)=>x.classList.toggle('active',k===i));enter(s[i])});
+</script></body></html>

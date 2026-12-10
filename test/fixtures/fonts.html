@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Mechanism: typefaces by name. 1: one that only Apple computers have. 2: a list put together from two, with a generic
+     name in the middle: what comes after it never shows. 3: Japanese in a missing roman typeface, beside a missing sans. -->
+<html lang="en"><head><meta charset="utf-8"><title>Library hours</title><style>
+body{margin:0;background:#fff;overflow:hidden;color:#222}
+.slide{position:absolute;inset:0;padding:14vh 10vw;box-sizing:border-box;display:none}.slide.active{display:block}
+h1{font-size:84px;margin:0 0 30px}p{font-size:34px;margin:0 0 18px}
+.a{font-family:'Helvetica Neue',sans-serif}.b{font-family:"No Such Face",sans-serif,"Other Such Face",serif}
+.c h1{font-family:"No Such Mincho",serif}.c p{font-family:"No Such Face",sans-serif,"No Such Mincho",serif}
+</style></head><body>
+<section class="slide active a"><h1>Library hours</h1><p>Open until nine.</p></section>
+<section class="slide b"><h1>Reading room</h1><p>Quiet, please.</p></section>
+<section class="slide c" lang="ja"><h1>本を返す</h1><p>入口の箱に入れてください。</p></section>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;function enter(){}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;i=Math.max(0,Math.min(s.length-1,i));s.forEach((x,k)=>x.classList.toggle('active',k===i));enter(s[i])});
+</script></body></html>

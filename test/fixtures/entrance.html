@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Mechanism: entrance animations. 1: transitions with delays, armed by .active. 2: CSS keyframes with fill backwards.
+     3: a script that shows things with inline styles after a pause. 4: a clip-path wipe and a blur. -->
+<html lang="en"><head><meta charset="utf-8"><title>Moving house</title><style>
+body{margin:0;background:#fbf7f4;overflow:hidden;font-family:Arial,sans-serif;color:#2b2024}
+.slide{position:absolute;inset:0;padding:14vh 10vw;box-sizing:border-box;opacity:0;pointer-events:none;background:#fbf7f4}.slide.active{opacity:1;pointer-events:auto}
+h1{font-size:84px;margin:0 0 30px}p{font-size:34px;margin:0 0 18px}
+.in{opacity:0;transform:translateX(-60px);transition:all .6s}.active .in{opacity:1;transform:none}.active .in:nth-child(2){transition-delay:.3s}.active .in:nth-child(3){transition-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(80px) scale(.6)}}.active .kf{animation:rise .7s .2s backwards}.active .kf+.kf{animation-delay:.6s}
+.js{opacity:0}
+.wipe{clip-path:inset(0 100% 0 0);transition:clip-path .8s}.active .wipe{clip-path:inset(0)}.blur{filter:blur(18px);opacity:0;transition:all .8s .3s}.active .blur{filter:none;opacity:1}
+</style></head><body>
+<section class="slide active"><h1 class="in">Moving house</h1><p class="in">Six weeks before: sort everything.</p><p class="in">Sell, give away or keep.</p></section>
+<section class="slide"><h1 class="kf">Boxes</h1><p class="kf">Small boxes for books, large ones for pillows.</p></section>
+<section class="slide"><h1 class="js">Label two sides</h1><p class="js">Room on one, contents on the other.</p></section>
+<section class="slide"><h1 class="wipe">Moving day</h1><p class="blur">Keep the kettle and the keys with you.</p></section>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+function enter(x){x.querySelectorAll('.js').forEach((e,k)=>setTimeout(()=>{e.style.transition='opacity .4s';e.style.opacity=1},500+300*k))}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;i=Math.max(0,Math.min(3,i));s.forEach((x,k)=>x.classList.toggle('active',k===i));enter(s[i])});
+</script></body></html>

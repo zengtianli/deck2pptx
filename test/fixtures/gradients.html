@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Mechanism: backgrounds PowerPoint cannot express. 1: two gradient layers. 2: radial on ::before. 3: plain colour, needs
+     no picture. 4: plain slide with one inner box that has a conic gradient. -->
+<html lang="en"><head><meta charset="utf-8"><title>Colour theory</title><style>
+body{margin:0;overflow:hidden}.slide{position:absolute;inset:0;box-sizing:border-box;padding:40vh 12vw 0;display:none;font-family:Arial,sans-serif;color:#ffff00}.slide.active{display:block}
+h1{font-size:88px;margin:0 0 20px}p{font-size:34px;margin:0}
+.a{background:radial-gradient(circle at 15% 15%,rgba(255,40,120,.9),transparent 45%),linear-gradient(135deg,#16206e,#0b6e6a)}
+.b{background:#101030}.b::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 100% 100%,#8a1fd0 0,#8a1fd000 60%)}.b>*{position:relative}
+.c{background:#14532d}.d{background:#1f2937}
+.ring{position:absolute;right:10vw;top:12vh;width:22vw;height:22vw;background:conic-gradient(#e11d48 0 33%,#2563eb 33% 66%,#059669 66%)}
+</style></head><body>
+<section class="slide active a"><h1>Colour theory</h1><p>Mixing light is not mixing paint.</p></section>
+<section class="slide b"><h1>Warm glow</h1><p>Edges guide the eye.</p></section>
+<section class="slide c"><h1>One flat green</h1><p>Sometimes plain is best.</p></section>
+<section class="slide d"><div class="ring"></div><h1>The wheel</h1><p>Three primaries, equal shares.</p></section>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;i=Math.max(0,Math.min(3,i));s.forEach((x,k)=>x.classList.toggle('active',k===i))});
+</script></body></html>

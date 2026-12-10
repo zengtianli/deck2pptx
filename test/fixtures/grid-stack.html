@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Grid stack</title>
+<style>
+html,body{margin:0}
+.slide{position:relative;width:1280px;height:720px;background:#fff;overflow:hidden;font:40px Arial}
+.slide:not(.active){display:none}
+.short{height:500px}
+.head{position:absolute;left:40px;top:0;width:1200px;height:48px;background:#123456}
+.stack{position:absolute;left:240px;top:110px;width:800px;height:500px;display:grid;grid-template-rows:100%}
+.stack>*{grid-area:1/1;margin:auto}
+.a{width:400px;height:400px;background:#00ffff}.b{width:200px;height:200px;background:#ff00ff}.c{width:100px;height:100px}
+</style></head><body>
+<section class="slide active"><div class="head"></div><div class="stack"><div class="a"></div><div class="b"></div><svg class="c" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="red"/></svg></div><p>One</p></section>
+<section class="slide short"><div class="head"></div><p>Two</p></section>
+<section class="slide"><div class="head"></div><p>Three</p></section>
+<script>
+let at = 0;
+addEventListener('keydown', (e) => {
+  const all = document.querySelectorAll('.slide');
+  at = Math.max(0, Math.min(all.length - 1, at + (e.key === 'ArrowRight') - (e.key === 'ArrowLeft')));
+  all.forEach((s, k) => s.classList.toggle('active', k === at));
+});
+</script></body></html>

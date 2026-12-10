@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- A small demo deck: one page at a time, arrow keys, an animated canvas behind everything. MIT, like the rest of this repository. -->
+<html lang="en"><head><meta charset="utf-8"><title>How old is starlight?</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070b1c;color:#eef1ff;font-family:Arial,Helvetica,sans-serif}
+#sky{position:fixed;inset:0;width:100vw;height:100vh}
+.slide{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;padding:0 8vw}.slide.active{display:flex}
+.k{font-size:1.15vw;letter-spacing:.22em;text-transform:uppercase;color:#ffc46b;margin:0 0 1.4vw}
+h1{font:700 6.2vw/1.06 Georgia,serif;margin:0 0 1.8vw;max-width:60vw}h2{font:700 3.6vw/1.15 Georgia,serif;margin:0 0 2.6vw}
+p{font-size:1.75vw;line-height:1.5;margin:0;color:#c3cbea;max-width:52vw}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw}.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:1vw;padding:2vw 1.8vw}
+.card b{display:block;font:700 3.1vw/1 Georgia,serif;color:#ffc46b;margin-bottom:.5vw}.card i{display:block;font-style:normal;font-size:1.25vw;color:#c3cbea;margin-bottom:1.6vw}.card span{font-size:1.5vw;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:4vw;align-items:center}.two p{max-width:none}.two ul{margin:1.6vw 0 0;padding-left:1.4vw;font-size:1.6vw;line-height:1.75;color:#eef1ff}
+table{border-collapse:collapse;width:100%;font-size:1.6vw}th{text-align:left;color:#ffc46b;font-weight:700;border-bottom:2px solid #ffc46b;padding:.9vw 1vw}td{padding:.95vw 1vw;border-bottom:1px solid rgba(255,255,255,.25)}
+.slide.active .card{animation:up .6s both}.card:nth-child(2){animation-delay:.1s!important}.card:nth-child(3){animation-delay:.2s!important}.card:nth-child(4){animation-delay:.3s!important}@keyframes up{from{opacity:0;transform:translateY(2vw)}}
+</style></head><body><canvas id="sky"></canvas>
+<section class="slide active"><p class="k">A five-minute talk</p><h1>How old is the light you see?</h1><p>Looking up is looking back. Every star in the sky is an old picture of itself.</p></section>
+<section class="slide"><p class="k">How long the light has travelled</p><h2>Four lights, four pasts</h2><div class="cards">
+<div class="card"><b>1.3</b><i>seconds</i><span>The Moon</span></div><div class="card"><b>8.3</b><i>minutes</i><span>The Sun</span></div><div class="card"><b>4.2</b><i>years</i><span>Proxima Centauri</span></div><div class="card"><b>2.5 M</b><i>years</i><span>Andromeda galaxy</span></div></div></section>
+<section class="slide"><div class="two"><div><p class="k">Why it works</p><h2>Light is fast, space is large</h2><p>300,000 km every second, and it still takes years.</p><ul><li>Near: the picture is fresh</li><li>Far: the picture is ancient</li></ul></div>
+<svg viewBox="0 0 520 360"><line x1="50" y1="310" x2="500" y2="310" stroke="#c3cbea" stroke-width="2"/><polyline points="70,290 190,245 320,165 470,60" fill="none" stroke="#ffc46b" stroke-width="5"/><g fill="#ffc46b"><circle cx="70" cy="290" r="9"/><circle cx="190" cy="245" r="9"/><circle cx="320" cy="165" r="9"/><circle cx="470" cy="60" r="9"/></g></svg></div></section>
+<section class="slide"><p class="k">Try it tonight</p><h2>今晚抬头看什么</h2><table><tr><th>Light</th><th>Where</th><th>Left home</th></tr><tr><td>Sirius 天狼星</td><td>Below Orion</td><td>8.6 years ago</td></tr><tr><td>Vega 织女星</td><td>High in summer</td><td>25 years ago</td></tr><tr><td>Polaris 北极星</td><td>Due north</td><td>About 430 years ago</td></tr></table></section>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;i=Math.max(0,Math.min(S.length-1,i+d));S.forEach((s,k)=>s.classList.toggle('active',k===i))});
+const c=document.getElementById('sky'),g=c.getContext('2d');let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;const stars=Array.from({length:260},()=>[rnd(),rnd(),rnd()]);
+function draw(t){const w=c.width=innerWidth,h=c.height=innerHeight;g.fillStyle='#070b1c';g.fillRect(0,0,w,h);for(const[x,y,z,col]of[[.82,.2,.55,'#31407f'],[.95,.85,.5,'#5b2a63'],[.1,1,.5,'#123a5c']]){const R=z*w,q=g.createRadialGradient(x*w,y*h,0,x*w,y*h,R);q.addColorStop(0,col);q.addColorStop(1,'transparent');g.fillStyle=q;g.fillRect(0,0,w,h)}
+for(const[x,y,z]of stars){g.globalAlpha=.25+.6*Math.abs(Math.sin(t/900+z*20));g.fillStyle='#fff';g.beginPath();g.arc(x*w,y*h,.6+z*1.3,0,7);g.fill()}g.globalAlpha=1;requestAnimationFrame(draw)}requestAnimationFrame(draw);
+</script></body></html>

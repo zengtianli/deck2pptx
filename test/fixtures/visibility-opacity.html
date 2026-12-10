@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Mechanism: all slides lie on top of each other; opacity and visibility choose one. The class names are unusual. -->
+<html lang="en"><head><meta charset="utf-8"><title>Night trains</title><style>
+html,body{margin:0;height:100%;background:#0e1b2c;overflow:hidden}
+.page{position:absolute;inset:0;padding:120px 140px;box-sizing:border-box;color:#e9eef5;font-family:Helvetica,Arial,sans-serif;background:#0e1b2c;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.page.is-current{opacity:1;visibility:visible}
+.page:nth-child(2){background:#f2f4f7;color:#0e1b2c}
+h1{font-size:88px;margin:0 0 30px}h2{font-size:60px;margin:0 0 30px}p{font-size:32px;max-width:1100px;line-height:1.5;margin:0 0 20px}
+</style></head><body><div id="book">
+<article class="page is-current"><h1>Night trains</h1><p>Sleep in one city, wake in another.</p></article>
+<article class="page"><h2>Who rides them</h2><p>Families, students and people who dislike airports.</p><p>Half of all tickets are sold within ten days of departure.</p></article>
+<article class="page"><h2>Three kinds of berth</h2><p>Seat, couchette and private cabin.</p></article>
+<article class="page"><h2>Book early</h2><p>Cabins for July are gone by March.</p></article>
+</div><script>
+const p=[...document.querySelectorAll('.page')];let k=0;
+addEventListener('keydown',e=>{const d={ArrowRight:1,' ':1,ArrowLeft:-1}[e.key];if(!d)return;k=Math.max(0,Math.min(p.length-1,k+d));p.forEach((x,i)=>x.classList.toggle('is-current',i===k))});
+</script></body></html>

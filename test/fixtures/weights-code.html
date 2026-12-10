@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><style>
+@font-face{font-family:HeavyOnly;font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("DejaVu Sans Bold");unicode-range:U+0-FF}
+html,body{margin:0;height:100%}.reveal,.slides,section{position:absolute;inset:0}.slides section:not(.present){display:none}
+h2{font:200 60px Arial}p{font:300 40px Arial}h3{font:400 50px HeavyOnly,sans-serif}
+pre{position:relative;width:900px;font:24px monospace;line-height:1.2em}pre code{display:block;max-height:300px;overflow:auto;font:inherit;background:#222;color:#fff}
+pre code.fragment{position:absolute;inset:0}.has-highlights tr:not(.highlight-line){opacity:.4}
+</style></head><body><div class="reveal"><div class="slides">
+<section class="present"><h2>A plain start, <span style="font-weight:400">a clear end</span></h2>
+<p><span>Quiet words </span><span style="font-weight:500">loud words</span><span style="font-weight:400"> calm words</span></p>
+<h3>单文件 handoff 更轻松</h3><h3>Only letters</h3></section>
+<section><h2>Code</h2><pre><code data-line-numbers="1|3"></code></pre></section>
+</div></div><script>
+const code = document.querySelector('code');
+code.innerHTML = `<table>${Array.from({ length: 24 }, (_, i) => `<tr class="${i === 0 ? 'highlight-line' : ''}"><td>line${i + 1}()</td></tr>`).join('')}</table>`;
+code.className = 'has-highlights';
+const copy = code.cloneNode(true);
+copy.classList.add('fragment');
+code.after(copy);
+const all = [...document.querySelectorAll('section')];
+let now = 0;
+addEventListener('keydown', (e) => {
+  now = Math.max(0, Math.min(1, now + ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] ?? 0)));
+  all.forEach((s, k) => s.classList.toggle('present', k === now));
+});
+</script></body></html>
