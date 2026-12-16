@@ -1,7 +1,7 @@
 /** Speaker notes, wherever decks keep them. */
 
 /**
- * @param {import('puppeteer-core').Page} page with the agent installed and the slides detected
+ * @param {import('puppeteer').Page} page with the agent installed and the slides detected
  * @returns {Promise<string[]>} one entry per slide, '' when there are none
  */
 export function readNotes(page) {

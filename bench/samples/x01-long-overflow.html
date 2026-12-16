@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>供应商评估汇总（附完整明细）</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+<main class="max-w-6xl mx-auto">
+
+  <section class="slide min-h-screen flex flex-col justify-center bg-white px-16 my-0">
+    <h1 class="text-5xl font-bold text-blue-900">2025 年度供应商评估</h1>
+    <p class="text-xl text-gray-500 mt-4">采购部 · 共评估 40 家供应商</p>
+  </section>
+
+  <section class="slide min-h-screen bg-white px-16 py-12 border-t">
+    <h2 class="text-3xl font-bold mb-6">评估明细（全部 40 家）</h2>
+    <table class="w-full text-sm">
+      <thead class="bg-blue-900 text-white"><tr><th class="p-2 text-left">#</th><th class="p-2 text-left">供应商</th><th class="p-2">质量</th><th class="p-2">交期</th><th class="p-2">价格</th><th class="p-2">服务</th><th class="p-2">总分</th><th class="p-2 text-left">结论</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="slide min-h-screen bg-white px-16 py-12 border-t">
+    <h2 class="text-3xl font-bold mb-6">评估方法说明</h2>
+    <div class="prose max-w-none text-gray-700 leading-8 space-y-4">
+      <p>本次评估覆盖 2025 年 1 月至 10 月期间有实际交易的全部供应商，共 40 家。评估维度为质量、交期、价格、服务四项，权重分别为 35%、25%、25%、15%。质量得分依据来料检验合格率与客诉追溯结果；交期得分依据订单准时交付率，以合同约定交期为准，提前不加分，延迟按天扣分；价格得分为与同类物料市场参考价的比值换算；服务得分来自需求部门季度打分的平均值。</p>
+      <p>总分 85 分以上为 A 类，纳入战略供应商名录，2026 年优先分配份额并可签订年度框架协议；70 至 85 分为 B 类，维持现有合作，针对短板项发出改进通知；60 至 70 分为 C 类，限期三个月整改，整改期间暂停新增订单；60 分以下为 D 类，启动替代供应商开发，原则上 2026 年第二季度前完成切换。</p>
+      <p>需要说明的是，部分供应商在评估期内交易笔数较少（少于 5 笔），其得分波动较大，评估结论仅供参考，已在明细表中以“样本少”标注。另有 3 家供应商在评估期内发生过重大质量事故，按制度一票否决，直接列为 D 类，不受总分影响。</p>
+      <p>评估数据来源：ERP 采购订单模块、QMS 来料检验记录、需求部门季度问卷。数据截止日期：2025 年 10 月 31 日。如对评估结果有异议，供应商可在通知送达后 15 个工作日内提出书面申诉，采购部将会同质量部复核。</p>
+      <p>附：本次评估较 2024 年的主要变化——一是将服务权重从 10% 提高到 15%，相应降低价格权重；二是交期得分从“按月平均”改为“按单统计”，避免个别大单延迟被平均掉；三是首次引入一票否决机制。</p>
+      <p>以上方法经采购管理委员会 2025 年 9 月会议审议通过。</p>
+    </div>
+  </section>
+
+  <section class="slide min-h-screen bg-white px-16 py-12 border-t flex flex-col justify-center">
+    <h2 class="text-3xl font-bold mb-6">结论</h2>
+    <div class="grid grid-cols-4 gap-4 text-center">
+      <div class="bg-emerald-100 rounded-xl p-6"><div class="text-4xl font-bold">9</div><div>A 类</div></div>
+      <div class="bg-sky-100 rounded-xl p-6"><div class="text-4xl font-bold">19</div><div>B 类</div></div>
+      <div class="bg-amber-100 rounded-xl p-6"><div class="text-4xl font-bold">8</div><div>C 类</div></div>
+      <div class="bg-rose-100 rounded-xl p-6"><div class="text-4xl font-bold">4</div><div>D 类</div></div>
+    </div>
+  </section>
+</main>
+<script>
+  const names = ['华东精密','恒远五金','宏达电子','新纪元包装','百川化工','东海物流','金诚塑胶','立信机电','中联钢构','顺丰源','天成纸业','永安标件','长江线缆','鼎盛模具','光明涂料','万通印刷','明辉照明','联合轴承','国泰橡胶','瑞丰玻璃','华美纺织','汇通阀门','大洋电机','巨力索具','开元仪表','盛达管业','安信劳保','九州密封','精工弹簧','鸿运包装','启明软件','卓越清洁','诚信办公','友邦叉车','嘉禾食品','信达保安','宏图广告','东方磨料','远航电池','众合气体'];
+  const tb = document.getElementById('rows');
+  names.forEach((n, i) => {
+    const q = 60 + (i * 37) % 40, d = 55 + (i * 53) % 45, p = 58 + (i * 29) % 42, s = 62 + (i * 41) % 38;
+    const t = Math.round(q * .35 + d * .25 + p * .25 + s * .15);
+    const c = t >= 85 ? 'A' : t >= 70 ? 'B' : t >= 60 ? 'C' : 'D';
+    tb.insertAdjacentHTML('beforeend', `<tr class="${i % 2 ? 'bg-gray-50' : ''}"><td class="p-2">${i + 1}</td><td class="p-2">${n}</td><td class="p-2 text-center">${q}</td><td class="p-2 text-center">${d}</td><td class="p-2 text-center">${p}</td><td class="p-2 text-center">${s}</td><td class="p-2 text-center font-bold">${t}</td><td class="p-2">${c} 类${i % 7 === 3 ? '（样本少）' : ''}</td></tr>`);
+  });
+</script>
+</body>
+</html>

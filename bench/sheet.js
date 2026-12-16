@@ -14,7 +14,7 @@ const src = (buf) => `data:image/jpeg;base64,${buf.toString('base64')}`;
  */
 
 /**
- * @param {import('puppeteer-core').Browser} browser
+ * @param {import('puppeteer').Browser} browser
  * @param {string} deck
  * @param {string} subtitle
  * @param {Cell[]} cells

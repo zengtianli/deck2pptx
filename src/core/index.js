@@ -37,8 +37,8 @@ import { walkSlides } from './walk.js';
  * @param {string} [opts.chromePath]
  * @param {number} [opts.timeoutMs] for loading the page, default 45 s
  * @param {(progress: {stage: string, done?: number, total?: number}) => void} [opts.onProgress]
- * @returns {Promise<{pptx: Buffer, slides: SlideInfo[], size: {w: number, h: number}, warnings: string[],
- *   fonts: {from: string, to: string}[]}>} `fonts`: typefaces that are not installed here and what stands in for them
+ * @returns {Promise<{pptx: Buffer, slides: SlideInfo[], size: {w: number, h: number}, warnings: string[], inferredPages: boolean,
+ *   fonts: {from: string, to: string}[]}>} `fonts`: substitutions for missing fonts or cross-platform compatibility
  */
 export async function convert(input, opts = {}) {
   const { selector, backdrop = 'auto', chromePath, timeoutMs = 45_000, onProgress = () => {} } = opts;
@@ -206,17 +206,24 @@ async function run({ browser, ctx, source, selector, size, backdrop, timeoutMs, 
       }, i, text);
     }
   }
+  // Preserve literal breaks, list items and preformatted code.
+  const prose = await sheet.evaluate(() => window.__prep.roots.map((root) =>
+    [...root.querySelectorAll('[data-lines]')].filter((e) =>
+      e.dataset.lines > 1 && !e.closest('pre,code,li,table,h1,h2,h3,h4,h5,h6') &&
+      !e.querySelector('br,pre,code,img') && getComputedStyle(e).whiteSpace === 'normal')
+      .map((e) => e.innerText)));
   const raw = await runExporter(sheet, pageInches(deck));
   const main = deckLanguage(lang, slides.map((s) => s.text).join(' '));
   const east = slides.map((s) => deckLanguage(s.lang, s.text) ?? main);
   const swaps = await chooseFonts(bench, slides.map((s) => s.html));
-  const pptx = await finishPptx(raw, backdrops, east, swaps, slides[0].title);
+  const pptx = await finishPptx(raw, backdrops, east, swaps, slides[0].title, prose);
   const empty = await emptyPictures(bench, pptx).catch(() => new Set());
 
   if (ctx.failed.size) {
     const names = [...ctx.failed].map((u) => nameOfFile(u, source.url));
     warnings.push(`The deck could not load ${names.slice(0, 5).join(', ')}${names.length > 5 ? ` and ${names.length - 5} more` : ''}, so it may not look as designed. Files must be in the deck's own folder or on the web.`);
   }
+  if (found.doubt === 'slidev') warnings.push('Slidev may load only part of the deck. Use Slidev export for the full deck.');
   if (found.doubt === 'cut') warnings.push(`This page has no slides that deck2pptx knows, so it was cut into ${total} by height. If it is a deck, name its slides with --selector.`);
   if (found.doubt === 'hidden') warnings.push('Only one slide was found, but the page holds a lot of hidden text. If it has more slides, name them with --selector.');
   // A slide forced onto the screen is only doubtful when there is scenery behind it, which may belong to another slide.
@@ -227,6 +234,7 @@ async function run({ browser, ctx, source, selector, size, backdrop, timeoutMs, 
   return {
     pptx,
     size: deck,
+    inferredPages: Boolean(found.doubt || (!selector && !['Marp', 'reveal.js'].includes(found.how))),
     fonts: [...swaps].map(([from, to]) => ({ from, to })),
     warnings,
     slides: slides.map((s, i) => ({

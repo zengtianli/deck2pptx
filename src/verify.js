@@ -116,14 +116,36 @@ function isTransparent(run) {
   return !!alpha && Number(alpha.attrs.val) < 5000; // thousandths of a percent
 }
 
+// Unknown pixels (pictures, gradients and theme colours) cannot prove a match.
+function background(props, behind) {
+  const fill = child(props, 'a:solidFill');
+  if (!fill) return hasFill(props) ? null : behind;
+  const alpha = find(fill, 'a:alpha');
+  if (alpha && Number(alpha.attrs.val) === 0) return behind;
+  if (alpha && Number(alpha.attrs.val) !== 100000) return null;
+  return child(fill, 'a:srgbClr')?.attrs.val?.toUpperCase() ?? null;
+}
+
 /** All text a reader of this object can see. */
-function visibleText(node) {
+function visibleText(node, paper, result) {
   let text = '';
-  for (const n of walk(node)) {
-    if ((n.name === 'a:r' || n.name === 'a:fld') && !isTransparent(n)) text += child(n, 'a:t')?.text ?? '';
-    else if (n.name === 'a:br') text += '\n';
-    else if (n.name === 'a:p') text += '\n';
+  function visit(n, bg) {
+    if (n.name === 'mc:Fallback') return;
+    if (n.name === 'a:tc') bg = background(child(n, 'a:tcPr'), bg);
+    if (n.name === 'a:r' || n.name === 'a:fld') {
+      const words = child(n, 'a:t')?.text ?? '';
+      const props = child(n, 'a:rPr');
+      const ink = child(child(props, 'a:solidFill'), 'a:srgbClr')?.attrs.val?.toUpperCase();
+      const highlight = child(child(props, 'a:highlight'), 'a:srgbClr')?.attrs.val?.toUpperCase();
+      if (isTransparent(n) || (ink && ink === (highlight ?? bg))) {
+        if (result && words.trim()) result.invisible += words;
+      } else text += words;
+      return;
+    }
+    if (n.name === 'a:br' || n.name === 'a:p') text += '\n';
+    for (const c of n.children) visit(c, bg);
   }
+  visit(node, paper);
   return text;
 }
 
@@ -147,13 +169,26 @@ function readSlide(tree, rels, zip, size) {
   const out = { text: '', objects: 0, pictures: 0, visible: 0, offText: '', missingPictures: 0 };
   if (!spTree) return out;
 
+  out.invisible = '';
+  const paper = background(find(tree, 'p:bgPr'), 'FFFFFF');
+  const layers = [];
   for (const top of spTree.children) {
     const leaves = OBJECTS.has(top.name) ? [top] : [...walk(top)].filter((n) => OBJECTS.has(n.name));
     if (leaves.length === 0) continue;
     const off = isOff(boxOf(top, size));
     for (const obj of leaves) {
       out.objects++;
-      const text = visibleText(obj);
+      const box = boxOf(obj, size);
+      const props = child(obj, 'p:spPr');
+      let bg = paper;
+      if (box) {
+        for (const b of layers) {
+          if (b.x <= box.x && b.y <= box.y && b.x + b.w >= box.x + box.w && b.y + b.h >= box.y + box.h) bg = b.color;
+        }
+      }
+      const color = background(props, bg);
+      const text = visibleText(obj, color, out);
+      if (box && (hasFill(props) || obj.name === 'p:pic')) layers.push({ ...box, color: obj.name === 'p:pic' ? null : color });
       if (obj.name === 'p:pic') out.pictures++;
       if (off) {
         out.offText += text;
@@ -354,6 +389,7 @@ function check(source, i, found, warnings) {
       const what = kept === 0 ? 'none of the text was kept as text' : `${percent(coverage)} of the text was kept as text`;
       warnings.push(missing.length ? `${what}, missing for example: "${shorten(missing[0])}"` : what);
     }
+    if (found.invisible) warnings.push(`transparent text or text matching its background: "${shorten(found.invisible)}"`);
     if (found.offText.trim()) warnings.push(`text outside the slide edge: "${shorten(found.offText.trim().replace(/\s+/g, ' '))}"`);
     if (found.missingPictures) warnings.push(`${found.missingPictures} picture${found.missingPictures > 1 ? 's' : ''} cannot be shown`);
     if (source.notes?.trim()) {

@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import puppeteer from 'puppeteer-core';
+import puppeteer from 'puppeteer';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -247,7 +247,7 @@ export function pick(n, max) {
 
 /**
  * Photograph the slides of one deck.
- * @param {import('puppeteer-core').Browser} browser
+ * @param {import('puppeteer').Browser} browser
  * @param {string} input file path or URL
  * @param {{maxSlides?: number, selector?: string, size?: {w:number,h:number}, deadlineMs?: number, log?: (s:string)=>void}} [opts]
  * @returns {Promise<{slides: RefSlide[], picked: number[], longPage: boolean, notes: string[]}>}

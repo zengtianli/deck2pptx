@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数据平台架构演进</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  body { margin:0; font-family: "PingFang SC", sans-serif; background:#eef2f7; }
+  .slide { width: 1280px; height: 720px; margin: 24px auto; background: #fff; box-shadow: 0 8px 30px rgba(15,23,42,.12); padding: 56px 72px; box-sizing: border-box; position: relative; page-break-after: always; }
+  h1 { font-size: 52px; margin: 180px 0 16px; color:#0f172a; }
+  h2 { font-size: 34px; margin: 0 0 24px; color:#0f172a; }
+  .sub { color:#64748b; font-size:20px; }
+  .row { display:flex; gap:40px; align-items:center; }
+  .legend span { display:inline-flex; align-items:center; gap:8px; margin-right:20px; font-size:16px; color:#334155; }
+  .legend i { width:14px; height:14px; border-radius:3px; display:inline-block; }
+  .num { position:absolute; right:40px; bottom:24px; color:#94a3b8; font-size:14px; }
+  .mermaid { display:flex; justify-content:center; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <h1>数据平台架构演进</h1>
+  <p class="sub">从 Hive 数仓到湖仓一体 · 技术委员会季度分享</p>
+  <div class="num">1</div>
+</div>
+
+<div class="slide">
+  <h2>现状架构</h2>
+  <div class="mermaid">
+flowchart LR
+  A[业务数据库 MySQL] -->|Canal binlog| B(Kafka)
+  C[埋点日志] --> B
+  B --> D[Flink 实时清洗]
+  D --> E[(Hive ODS)]
+  E --> F[Spark 离线 ETL]
+  F --> G[(Hive DW)]
+  G --> H[BI 报表]
+  G --> I[算法特征]
+  </div>
+  <div class="num">2</div>
+</div>
+
+<div class="slide">
+  <h2>查询耗时分布（P50 / P95，秒）</h2>
+  <div class="row">
+    <svg width="640" height="420" viewBox="0 0 640 420">
+      <line x1="60" y1="20" x2="60" y2="370" stroke="#cbd5e1"/>
+      <line x1="60" y1="370" x2="620" y2="370" stroke="#cbd5e1"/>
+      <g font-size="14" fill="#64748b">
+        <text x="20" y="374">0</text><text x="12" y="284">30</text><text x="12" y="197">60</text><text x="12" y="110">90</text><text x="6" y="24">120</text>
+      </g>
+      <g>
+        <rect x="100" y="312" width="40" height="58" fill="#60a5fa"/><rect x="145" y="196" width="40" height="174" fill="#1d4ed8"/>
+        <rect x="260" y="283" width="40" height="87" fill="#60a5fa"/><rect x="305" y="80" width="40" height="290" fill="#1d4ed8"/>
+        <rect x="420" y="347" width="40" height="23" fill="#60a5fa"/><rect x="465" y="300" width="40" height="70" fill="#1d4ed8"/>
+      </g>
+      <g font-size="16" fill="#334155" text-anchor="middle">
+        <text x="142" y="396">日报</text><text x="302" y="396">即席查询</text><text x="462" y="396">看板</text>
+      </g>
+      <text x="325" y="70" font-size="14" fill="#b91c1c" text-anchor="middle">100s</text>
+    </svg>
+    <div>
+      <div class="legend"><span><i style="background:#60a5fa"></i>P50</span><span><i style="background:#1d4ed8"></i>P95</span></div>
+      <p style="font-size:20px;line-height:1.8;color:#334155;margin-top:24px">即席查询 P95 达到 100 秒，<br>分析师反馈最集中的痛点。</p>
+    </div>
+  </div>
+  <div class="num">3</div>
+</div>
+
+<div class="slide">
+  <h2>存储成本构成</h2>
+  <div class="row">
+    <svg width="360" height="360" viewBox="0 0 42 42">
+      <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="6"/>
+      <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#0ea5e9" stroke-width="6" stroke-dasharray="48 52" stroke-dashoffset="25"/>
+      <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#6366f1" stroke-width="6" stroke-dasharray="30 70" stroke-dashoffset="77"/>
+      <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#f59e0b" stroke-width="6" stroke-dasharray="22 78" stroke-dashoffset="47"/>
+      <text x="21" y="22" text-anchor="middle" font-size="4" font-weight="bold" fill="#0f172a">3.2 PB</text>
+    </svg>
+    <div style="font-size:22px;line-height:2.2;color:#334155">
+      <div><span style="color:#0ea5e9">■</span> 原始日志 48%</div>
+      <div><span style="color:#6366f1">■</span> 中间表 30%</div>
+      <div><span style="color:#f59e0b">■</span> 备份与快照 22%</div>
+      <p style="font-size:18px;color:#64748b;margin-top:16px">中间表里有 40% 超过 180 天无人访问。</p>
+    </div>
+  </div>
+  <div class="num">4</div>
+</div>
+
+<div class="slide">
+  <h2>目标架构：湖仓一体</h2>
+  <div class="mermaid">
+flowchart LR
+  A[MySQL / 日志] --> B(Kafka)
+  B --> C[Flink CDC]
+  C --> D[(Iceberg 湖表)]
+  D --> E[Trino 即席查询]
+  D --> F[Spark 批处理]
+  D --> G[StarRocks 看板]
+  </div>
+  <p class="sub" style="text-align:center;margin-top:20px">一份数据，三种引擎；冷数据自动下沉到对象存储</p>
+  <div class="num">5</div>
+</div>
+
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral', themeVariables: { fontSize: '18px' } });</script>
+</body>
+</html>

@@ -197,6 +197,7 @@ function buildReport({ input, output, result, checked, seconds }) {
     size: result.size,
     seconds: Math.round(seconds * 10) / 10,
     textKept: chars ? kept / chars : 1,
+    inferredPages: Boolean(result.inferredPages),
     chars,
     checked: ['slides', 'words'],
     needsALook: ['pictures', 'layout'],
@@ -211,7 +212,8 @@ const problemSlides = (report) => report.slides.filter((s) => s.warnings.length)
 
 function summary(report) {
   const bad = problemSlides(report).map((s) => s.index);
-  const bits = [count(report.slides.length, 'slide'), report.chars === 0 ? 'no words found to check' : report.textKept === 1 ? 'all words kept' : `${percent(report.textKept)} of the words kept`];
+  const matched = report.ok && !report.inferredPages ? 'all words kept' : 'words matched on detected slides';
+  const bits = [count(report.slides.length, 'slide'), report.chars === 0 ? 'no words found to check' : report.textKept === 1 ? matched : `${percent(report.textKept)} of the words kept`];
   if (bad.length) bits.push(`look at ${bad.length === 1 ? 'slide' : 'slides'} ${bad.join(', ')}`);
   else if (report.warnings.length) bits.push('see the warning above');
   return `Wrote ${report.output}: ${bits.join(', ')}. Only slides and words were checked: look through the pictures and the layout.`;
@@ -222,7 +224,7 @@ function toText(report) {
   const lines = report.warnings.map((w) => `Warning: ${clean(w)}`);
   for (const s of problemSlides(report)) lines.push(`Slide ${s.index}: ${s.warnings.map(clean).join('; ')}`);
   if (report.slides.length === 1) lines.push('Only one slide was found. If the deck has more, name them with --selector.');
-  if (report.fonts.length) lines.push(`Fonts not on this computer: ${fontNote(report)}.`);
+  if (report.fonts.length) lines.push(`Fonts substituted for compatibility: ${fontNote(report)}.`);
   lines.push(clean(summary(report)));
   return lines.join('\n') + '\n';
 }
@@ -234,7 +236,7 @@ function toMarkdown(report) {
     '# deck2pptx report', '',
     cell(summary(report)), '',
     ...report.warnings.map((w) => `- Warning: ${cell(w)}`), ...(report.warnings.length ? [''] : []),
-    ...(report.fonts.length ? [`Fonts not on this computer: ${cell(fontNote(report))}.`, ''] : []),
+    ...(report.fonts.length ? [`Fonts substituted for compatibility: ${cell(fontNote(report))}.`, ''] : []),
     '| Slide | Title | Words kept | Objects | Picture background | Problems |', '|---|---|---|---|---|---|', ...rows, '',
     'Slides and words were checked by reading the PowerPoint file back. Pictures and layout need a look.', '',
   ].join('\n');

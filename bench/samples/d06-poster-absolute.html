@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>2025 年度回顾 · 大字报</title>
+<style>
+  html, body { margin: 0; background: #111; }
+  .viewport { width: 100vw; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+  .deck { width: 1920px; height: 1080px; position: relative; transform-origin: center; }
+  .slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; font-family: "Helvetica Neue", "PingFang SC", sans-serif; }
+  .slide.on { visibility: visible; }
+  .big { position: absolute; font-weight: 900; line-height: .85; letter-spacing: -0.04em; }
+  .s1 { background: #ff4d00; color: #111; }
+  .s1 .big { font-size: 420px; left: 60px; bottom: 40px; }
+  .s1 .label { position: absolute; top: 80px; left: 80px; font-size: 40px; font-weight: 700; }
+  .s1 .vert { position: absolute; right: 90px; top: 80px; writing-mode: vertical-rl; font-size: 48px; font-weight: 700; letter-spacing: .3em; }
+  .s2 { background: #f5f0e6; color: #111; }
+  .s2 .big { font-size: 360px; top: 100px; left: 100px; color: #111; }
+  .s2 .unit { position: absolute; left: 110px; top: 440px; font-size: 64px; font-weight: 700; }
+  .s2 .desc { position: absolute; left: 110px; bottom: 120px; width: 900px; font-size: 36px; line-height: 1.6; }
+  .s2 .circle { position: absolute; right: -200px; top: 120px; width: 900px; height: 900px; border-radius: 50%; background: #ff4d00; mix-blend-mode: multiply; }
+  .s3 { background: #111; color: #f5f0e6; }
+  .s3 .big { font-size: 300px; transform: rotate(-8deg); left: 120px; top: 260px; color: transparent; -webkit-text-stroke: 4px #f5f0e6; }
+  .s3 .tag { position: absolute; right: 120px; bottom: 120px; font-size: 44px; background: #ff4d00; color: #111; padding: 16px 32px; font-weight: 800; }
+  .s4 { background: #0047ff; color: white; }
+  .s4 .shape { position: absolute; left: 0; top: 0; width: 1100px; height: 1080px; background: #00e0a4; clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%); }
+  .s4 .big { font-size: 240px; left: 90px; top: 300px; color: #0047ff; }
+  .s4 .right { position: absolute; right: 120px; top: 320px; width: 620px; font-size: 40px; line-height: 1.7; }
+  .s5 { background: #f5f0e6; color: #111; }
+  .s5 .big { font-size: 520px; left: 50%; top: 50%; transform: translate(-50%, -55%); white-space: nowrap; }
+  .s5 .foot { position: absolute; bottom: 70px; width: 100%; text-align: center; font-size: 32px; letter-spacing: .5em; }
+</style>
+</head>
+<body>
+<div class="viewport">
+<div class="deck" id="deck">
+  <div class="slide s1 on">
+    <div class="label">STUDIO NORTH · ANNUAL REVIEW</div>
+    <div class="vert">二〇二五年度回顾</div>
+    <div class="big">2025</div>
+  </div>
+  <div class="slide s2">
+    <div class="circle"></div>
+    <div class="big">147</div>
+    <div class="unit">个项目交付</div>
+    <div class="desc">比去年多 41 个。其中 62% 来自老客户复购，平均交付周期缩短到 19 天。</div>
+  </div>
+  <div class="slide s3">
+    <div class="big">少即是多</div>
+    <div class="tag">我们砍掉了 3 条业务线</div>
+  </div>
+  <div class="slide s4">
+    <div class="shape"></div>
+    <div class="big">+38%</div>
+    <div class="right">利润率提升，人均产出 ¥ 126 万。<br>团队规模保持 24 人不变。</div>
+  </div>
+  <div class="slide s5">
+    <div class="big">再见</div>
+    <div class="foot">NEXT · 2026</div>
+  </div>
+</div>
+</div>
+<script>
+  const deck = document.getElementById('deck');
+  const slides = deck.querySelectorAll('.slide');
+  let cur = 0;
+  const scale = () => deck.style.transform = `scale(${Math.min(innerWidth/1920, innerHeight/1080)})`;
+  scale(); addEventListener('resize', scale);
+  addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' || e.key === ' ' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    slides[cur].classList.remove('on');
+    cur = Math.max(0, Math.min(slides.length - 1, cur + d));
+    slides[cur].classList.add('on');
+  });
+  addEventListener('click', () => dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })));
+</script>
+</body>
+</html>

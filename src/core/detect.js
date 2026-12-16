@@ -2,7 +2,7 @@
 import { fail } from './browser.js';
 
 /**
- * @param {import('puppeteer-core').Page} page with the agent installed
+ * @param {import('puppeteer').Page} page with the agent installed
  * @param {string} [selector] the user's own answer, which always wins
  * @returns {Promise<{count: number, how: string, sizes: {w: number, h: number}[]}>}
  */

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
-import puppeteer from 'puppeteer-core';
+import puppeteer from 'puppeteer';
 import { safeFetch, isPublicAddress } from '../server.js';
 
 /** An Error with the machine-readable `.code` callers can test. */

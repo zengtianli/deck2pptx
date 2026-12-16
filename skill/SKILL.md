@@ -5,7 +5,7 @@ description: Convert an HTML slide deck (a local .html file or a web address) in
 
 # HTML deck to PowerPoint
 
-Needs Node.js 20+ and an installed Chrome, Edge or Chromium.
+Needs Node.js 22.12+ and an installed Chrome, Edge or Chromium.
 
 ## Run
 

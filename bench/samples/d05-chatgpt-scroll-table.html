@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于在集团层面统一采购与部署大语言模型能力的可行性研究汇报</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #b91c1c;
+    --primary-light: #fee2e2;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans SC', sans-serif; color: var(--text); background: #fafaf9; }
+  .slide {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    padding: 6vh 8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .slide::after {
+    content: attr(data-page);
+    position: absolute; right: 4vw; bottom: 3vh;
+    color: var(--muted); font-size: 14px;
+  }
+  .title-slide { background: var(--primary); color: white; }
+  .title-slide h1 { font-size: 3.2rem; font-weight: 900; line-height: 1.35; max-width: 18em; }
+  .title-slide .meta { margin-top: 3rem; font-size: 1.1rem; opacity: .85; line-height: 1.9; }
+  h2 { font-size: 2.4rem; font-weight: 700; margin-bottom: 1.5rem; padding-left: 1rem; border-left: 8px solid var(--primary); line-height: 1.4; }
+  p.lead { font-size: 1.3rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.8; }
+  table { border-collapse: collapse; width: 100%; font-size: 1.05rem; }
+  th { background: var(--primary); color: white; padding: 14px 16px; text-align: left; font-weight: 500; }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+  tr:nth-child(even) td { background: #f5f5f4; }
+  .check { color: #15803d; font-weight: 700; }
+  .cross { color: #b91c1c; font-weight: 700; }
+  blockquote { font-size: 1.6rem; line-height: 1.8; border-left: 4px solid var(--primary); background: var(--primary-light); padding: 2rem 2.5rem; border-radius: 0 12px 12px 0; }
+  blockquote cite { display: block; font-size: 1rem; color: var(--muted); margin-top: 1rem; font-style: normal; }
+  .steps { display: flex; gap: 1.2rem; }
+  .step { flex: 1; background: white; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .step .num { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 1rem; }
+  .step h3 { font-size: 1.2rem; margin-bottom: .6rem; }
+  .step p { color: var(--muted); line-height: 1.7; font-size: .98rem; }
+  .risk-list li { font-size: 1.25rem; line-height: 2; margin-left: 1.5rem; }
+  .highlight { background: linear-gradient(transparent 60%, #fde68a 60%); }
+</style>
+</head>
+<body>
+
+<div class="slide title-slide" data-page="1">
+  <h1>关于在集团层面统一采购与部署大语言模型能力的可行性研究汇报</h1>
+  <div class="meta">
+    汇报单位：信息化管理部 · 数字化转型办公室<br>
+    汇报日期：2025 年 11 月 18 日<br>
+    密级：内部
+  </div>
+</div>
+
+<div class="slide" data-page="2">
+  <h2>一、背景：各子公司已经在“各自为战”</h2>
+  <p class="lead">截至 10 月底，集团下属 14 家子公司中有 9 家已自行采购或试用大模型服务，合同口径、数据安全要求、计费方式各不相同，<span class="highlight">年度支出合计已超过 860 万元</span>，但没有一家形成可复用的能力。</p>
+  <blockquote>
+    “我们每家都在交学费，交的还是同一笔学费。”
+    <cite>—— 某子公司 CIO，10 月座谈会</cite>
+  </blockquote>
+</div>
+
+<div class="slide" data-page="3">
+  <h2>二、三种方案对比</h2>
+  <table>
+    <thead><tr><th style="width:16%">维度</th><th>方案 A：维持现状</th><th>方案 B：集团统一采购公有云 API</th><th>方案 C：私有化部署开源模型</th></tr></thead>
+    <tbody>
+      <tr><td>一次性投入</td><td>无</td><td>约 50 万元（网关与审计）</td><td>约 1,200 万元（GPU 与机房）</td></tr>
+      <tr><td>年运行成本</td><td>860 万元且持续增长</td><td>约 520 万元（按量）</td><td>约 310 万元（电费、运维、人员）</td></tr>
+      <tr><td>数据不出域</td><td class="cross">✗</td><td class="cross">✗（可签数据处理协议）</td><td class="check">✓</td></tr>
+      <tr><td>模型能力</td><td>参差不齐</td><td class="check">最强</td><td>中等，落后 6–12 个月</td></tr>
+      <tr><td>上线周期</td><td>—</td><td>1–2 个月</td><td>6–9 个月</td></tr>
+      <tr><td>推荐程度</td><td>不推荐</td><td class="check">推荐（近期）</td><td>中长期备选</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="slide" data-page="4">
+  <h2>三、建议路径：先统一入口，再分级部署</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>统一网关</h3><p>集团建一个模型网关，所有子公司经它调用，统一鉴权、计费、审计和内容安全。</p></div>
+    <div class="step"><div class="num">2</div><h3>框架合同</h3><p>与 2–3 家厂商签集团框架协议，按量计费，价格较零散采购低 30% 以上。</p></div>
+    <div class="step"><div class="num">3</div><h3>敏感数据分级</h3><p>涉密与核心生产数据只走私有化小模型，其余走公有云。</p></div>
+    <div class="step"><div class="num">4</div><h3>场景沉淀</h3><p>每季度评选可复用场景，形成集团级模板库。</p></div>
+  </div>
+</div>
+
+<div class="slide" data-page="5">
+  <h2>四、主要风险与应对</h2>
+  <ul class="risk-list">
+    <li><strong>数据合规：</strong>签订数据处理协议，网关侧脱敏，日志留存 180 天</li>
+    <li><strong>厂商锁定：</strong>网关屏蔽厂商差异，保持至少两家可切换</li>
+    <li><strong>费用失控：</strong>按子公司设月度预算，超额自动降级到低价模型</li>
+    <li><strong>使用率低：</strong>每家子公司指定一名“AI 联络员”，季度通报使用情况</li>
+  </ul>
+</div>
+
+<div class="slide" data-page="6">
+  <h2>五、请示事项</h2>
+  <p class="lead">一、同意按方案 B 启动集团模型网关建设，预算 50 万元；<br>二、同意由信息化管理部牵头开展框架合同招标；<br>三、同意将方案 C 列入 2026 年度预研项目。</p>
+  <p class="lead">以上妥否，请批示。</p>
+</div>
+
+</body>
+</html>

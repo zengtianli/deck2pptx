@@ -21,6 +21,18 @@ async function deck(...painters) {
 
 const box = (text, extra = {}) => (slide) => slide.addText(text, { x: 1, y: 1, w: 8, h: 2, ...extra });
 
+test('invisible ink is lost on the slide, shape and table cell', async () => {
+  const pptx = await deck(
+    box('Paper', { color: 'FFFFFF' }),
+    box('Card', { color: '123456', fill: { color: '123456' } }),
+    s => s.addTable([['Cell']], { color: 'FFFFFF', fill: 'FFFFFF' }),
+    box('Visible', { color: 'FFFFFF', fill: { color: '000000' } }),
+  );
+  const report = await verify(pptx, ['Paper', 'Card', 'Cell', 'Visible'].map(text => ({ text })));
+  assert.deepEqual(report.slides.map(s => s.coverage), [0, 0, 0, 1]);
+  for (const s of report.slides.slice(0, 3)) assert.match(s.warnings.join(), /matching its background/);
+});
+
 /** Rewrite one part of a finished pptx. */
 async function edit(pptx, part, change) {
   const zip = await JSZip.loadAsync(pptx);

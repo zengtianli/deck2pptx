@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华东区销售月报 · 2025年9月</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body { font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: #f4f6fb; color: #1f2937; }
+  section { height: 100vh; scroll-snap-align: start; padding: 60px 80px; display: flex; flex-direction: column; }
+  h1 { font-size: 56px; }
+  h2 { font-size: 36px; margin-bottom: 8px; }
+  .sub { color: #6b7280; font-size: 18px; margin-bottom: 32px; }
+  .cover { background: linear-gradient(135deg, #0f766e 0%, #155e75 50%, #1e3a8a 100%); color: white; justify-content: center; }
+  .cover .sub { color: #cbd5e1; font-size: 22px; margin-top: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 28px; }
+  .kpi { background: white; border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  .kpi .label { color: #6b7280; font-size: 14px; }
+  .kpi .value { font-size: 34px; font-weight: 700; margin-top: 6px; }
+  .kpi .delta.up { color: #059669; } .kpi .delta.down { color: #dc2626; }
+  .chart-box { background: white; border-radius: 14px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.06); flex: 1; min-height: 0; position: relative; }
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; flex: 1; min-height: 0; }
+  .insight { background: #ecfeff; border-left: 4px solid #0891b2; padding: 16px 20px; border-radius: 8px; margin-top: 20px; font-size: 17px; }
+  ul.points { list-style: none; font-size: 22px; line-height: 2.1; }
+  ul.points li::before { content: "▸ "; color: #0891b2; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>华东区销售月报</h1>
+  <div class="sub">2025 年 9 月 · 渠道与品类拆解 · 区域销售运营中心</div>
+</section>
+
+<section>
+  <h2>整体表现</h2>
+  <div class="sub">9 月销售额创年内新高，但毛利率继续下滑</div>
+  <div class="kpis">
+    <div class="kpi"><div class="label">销售额</div><div class="value">¥ 8,642 万</div><div class="delta up">▲ 12.6% 同比</div></div>
+    <div class="kpi"><div class="label">订单量</div><div class="value">31,208</div><div class="delta up">▲ 8.1%</div></div>
+    <div class="kpi"><div class="label">客单价</div><div class="value">¥ 2,769</div><div class="delta up">▲ 4.2%</div></div>
+    <div class="kpi"><div class="label">毛利率</div><div class="value">21.4%</div><div class="delta down">▼ 1.8pp</div></div>
+  </div>
+  <div class="chart-box"><canvas id="trend"></canvas></div>
+</section>
+
+<section>
+  <h2>渠道结构</h2>
+  <div class="sub">线上占比首次超过 55%</div>
+  <div class="two">
+    <div class="chart-box"><canvas id="channel"></canvas></div>
+    <div class="chart-box"><canvas id="share"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <h2>分省对比</h2>
+  <div class="sub">浙江、江苏贡献七成增量</div>
+  <div class="chart-box"><canvas id="province"></canvas></div>
+  <div class="insight">💡 安徽环比下降 6.3%，主要是 8 月底一个大客户合同到期未续，已安排专人跟进。</div>
+</section>
+
+<section>
+  <h2>下月重点</h2>
+  <div class="sub">四件事，按优先级</div>
+  <ul class="points">
+    <li>毛利率止跌：清理低毛利 SKU 38 个，十月底前完成</li>
+    <li>安徽大客户续约，目标 10 月 20 日前签回</li>
+    <li>双十一备货：按 9 月线上增速上浮 15% 预估</li>
+    <li>上线新的渠道看板，周报改为自动生成</li>
+  </ul>
+</section>
+
+<script>
+Chart.defaults.font.family = '"PingFang SC", sans-serif';
+Chart.defaults.maintainAspectRatio = false;
+new Chart(document.getElementById('trend'), {
+  type: 'line',
+  data: { labels: ['1月','2月','3月','4月','5月','6月','7月','8月','9月'],
+    datasets: [
+      { label: '2025 销售额（万元）', data: [6120,5480,6930,7010,7260,7880,7450,7990,8642], borderColor: '#0891b2', backgroundColor: 'rgba(8,145,178,.12)', fill: true, tension: .35 },
+      { label: '2024 销售额（万元）', data: [5600,4900,6200,6350,6400,6900,6800,7100,7675], borderColor: '#94a3b8', borderDash: [6,4], tension: .35 }
+    ] },
+  options: { plugins: { legend: { position: 'top' } } }
+});
+new Chart(document.getElementById('channel'), {
+  type: 'bar',
+  data: { labels: ['天猫','京东','抖音','线下门店','经销商'],
+    datasets: [{ label: '销售额（万元）', data: [2310,1520,920,2180,1712], backgroundColor: ['#0891b2','#0e7490','#155e75','#64748b','#94a3b8'], borderRadius: 6 }] },
+  options: { plugins: { legend: { display: false } } }
+});
+new Chart(document.getElementById('share'), {
+  type: 'doughnut',
+  data: { labels: ['线上','线下'], datasets: [{ data: [55.4, 44.6], backgroundColor: ['#0891b2','#cbd5e1'] }] },
+  options: { cutout: '65%', plugins: { title: { display: true, text: '线上 vs 线下占比 (%)' } } }
+});
+new Chart(document.getElementById('province'), {
+  type: 'bar',
+  data: { labels: ['上海','浙江','江苏','安徽','福建','江西','山东'],
+    datasets: [
+      { label: '8月', data: [1680,2010,1870,820,760,410,440], backgroundColor: '#cbd5e1' },
+      { label: '9月', data: [1720,2290,2100,768,812,452,500], backgroundColor: '#0891b2' }
+    ] },
+  options: { indexAxis: 'y' }
+});
+</script>
+</body>
+</html>

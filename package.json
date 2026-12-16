@@ -1,6 +1,6 @@
 {
   "name": "deck2pptx",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn an HTML slide deck into an editable PowerPoint file, and report what was lost.",
   "keywords": [
     "html",
@@ -22,7 +22,7 @@
   "bugs": "https://github.com/zengtianli/deck2pptx/issues",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "bin": {
     "deck2pptx": "src/cli.js"
@@ -38,6 +38,7 @@
     "skill",
     "README.md",
     "README.zh-CN.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
@@ -47,8 +48,10 @@
   "dependencies": {
     "dom-to-pptx": "2.1.3",
     "jszip": "^3.10.1",
-    "puppeteer": "npm:puppeteer-core@25.19.0",
-    "puppeteer-core": "^24.0.0"
+    "puppeteer": "npm:puppeteer-core@25.19.0"
   },
-  "//": "\"puppeteer\" is an alias on purpose: dom-to-pptx depends on the full puppeteer package, whose install script downloads two copies of Chrome. deck2pptx uses the browser that is already installed."
+  "//": "\"puppeteer\" is an alias on purpose: dom-to-pptx depends on the full puppeteer package, whose install script downloads two copies of Chrome. deck2pptx uses the browser that is already installed.",
+  "overrides": {
+    "image-size": "2.4.0"
+  }
 }

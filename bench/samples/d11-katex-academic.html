@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>组会汇报：基于物理约束的径流预测</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+  body { margin: 0; background: #ddd; font-family: "Times New Roman", "Songti SC", serif; }
+  .slide { width: 960px; height: 540px; background: white; margin: 20px auto; padding: 36px 48px; box-sizing: border-box; position: relative; overflow: hidden; }
+  .slide header { border-bottom: 2px solid #003f88; padding-bottom: 8px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .slide header h2 { margin: 0; font-size: 26px; color: #003f88; }
+  .slide header span { font-size: 13px; color: #666; }
+  .slide footer { position: absolute; bottom: 14px; left: 48px; right: 48px; font-size: 12px; color: #888; display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; font-size: 17px; line-height: 1.7; }
+  ol, ul { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.8; }
+  .box { border: 1px solid #003f88; background: #f0f6ff; padding: 10px 14px; border-radius: 4px; }
+  sup { font-size: 11px; }
+  .refs { font-size: 13px; line-height: 1.6; }
+  table.res { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table.res th, table.res td { border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 6px 10px; text-align: center; }
+  table.res tr:first-child th { border-top: 2px solid #000; }
+  table.res tr:last-child td { border-bottom: 2px solid #000; }
+  .best { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="slide" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <h1 style="font-size:34px;color:#003f88;margin:0 0 18px">基于物理约束神经网络的中小流域径流预测</h1>
+  <p style="font-size:18px;margin:4px">汇报人：张三 &nbsp;|&nbsp; 指导教师：李四 教授</p>
+  <p style="font-size:16px;color:#666;margin:4px">水文水资源研究所 · 组会 · 2025 年 12 月 3 日</p>
+</div>
+
+<div class="slide">
+  <header><h2>1 研究问题</h2><span>Motivation</span></header>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>中小流域资料短缺，纯数据驱动模型外推差<sup>[1]</sup></li>
+        <li>概念模型（新安江、HBV）参数多、率定难</li>
+        <li>能否把<b>水量平衡</b>写进损失函数？</li>
+      </ul>
+    </div>
+    <div class="box">
+      水量平衡方程：
+      $$\frac{dS}{dt} = P(t) - E(t) - Q(t)$$
+      其中 $S$ 为流域蓄水量，$P$ 降水，$E$ 蒸散发，$Q$ 出口流量。
+    </div>
+  </div>
+  <footer><span>张三 · 组会汇报</span><span>2 / 5</span></footer>
+</div>
+
+<div class="slide">
+  <header><h2>2 方法</h2><span>Method</span></header>
+  <p style="font-size:17px;margin:0 0 10px">总损失 = 数据项 + 物理项：</p>
+  $$\mathcal{L} = \frac{1}{N}\sum_{i=1}^{N}\left(\hat{Q}_i - Q_i\right)^2 + \lambda \cdot \frac{1}{N}\sum_{i=1}^{N}\left(\frac{\Delta \hat{S}_i}{\Delta t} - P_i + \hat{E}_i + \hat{Q}_i\right)^2$$
+  <ol>
+    <li>LSTM 编码器输入：降水、气温、前期流量（滞时 1–7 天）</li>
+    <li>输出三个头：$\hat{Q}$、$\hat{E}$、$\hat{S}$</li>
+    <li>$\lambda$ 取 0.1，网格搜索于 $\{0.01, 0.1, 1\}$</li>
+  </ol>
+  <footer><span>张三 · 组会汇报</span><span>3 / 5</span></footer>
+</div>
+
+<div class="slide">
+  <header><h2>3 结果</h2><span>Results</span></header>
+  <table class="res">
+    <tr><th>模型</th><th>NSE ↑</th><th>KGE ↑</th><th>RMSE (m³/s) ↓</th><th>洪峰误差 ↓</th></tr>
+    <tr><td>新安江</td><td>0.78</td><td>0.74</td><td>12.6</td><td>18.2%</td></tr>
+    <tr><td>LSTM</td><td>0.83</td><td>0.80</td><td>10.4</td><td>15.7%</td></tr>
+    <tr><td>PINN-LSTM（本文）</td><td class="best">0.87</td><td class="best">0.85</td><td class="best">9.1</td><td class="best">11.3%</td></tr>
+  </table>
+  <p style="font-size:15px;color:#444;margin-top:14px">测试期 2019–2022，日尺度；三个流域平均。验证期留出两场极端洪水，PINN 的洪峰误差明显更小。</p>
+  <footer><span>张三 · 组会汇报</span><span>4 / 5</span></footer>
+</div>
+
+<div class="slide">
+  <header><h2>4 下一步 &amp; 参考文献</h2><span>Next</span></header>
+  <ul>
+    <li>加入融雪模块，测试东北流域</li>
+    <li>$\lambda$ 自适应调整（按季节）</li>
+  </ul>
+  <div class="refs" style="margin-top:24px">
+    [1] Kratzert F, et al. Toward improved predictions in ungauged basins. <i>Water Resources Research</i>, 2019, 55(12): 11344–11354.<br>
+    [2] Raissi M, Perdikaris P, Karniadakis G E. Physics-informed neural networks. <i>J. Comput. Phys.</i>, 2019, 378: 686–707.<br>
+    [3] 赵人俊. 流域水文模拟——新安江模型与陕北模型[M]. 北京: 水利电力出版社, 1984.
+  </div>
+  <footer><span>张三 · 组会汇报</span><span>5 / 5</span></footer>
+</div>
+
+</body>
+</html>

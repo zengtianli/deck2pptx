@@ -17,8 +17,8 @@ async function snap(page, rect, options = {}) {
 
 /**
  * Photograph what is behind slide `index`, which must be on screen now.
- * @param {import('puppeteer-core').Page} page the deck
- * @param {import('puppeteer-core').Page} bench an empty page to measure pixels in
+ * @param {import('puppeteer').Page} page the deck
+ * @param {import('puppeteer').Page} bench an empty page to measure pixels in
  * @param {'auto'|'always'|'never'} mode
  * @returns {Promise<{color?: string, image?: Buffer, type?: 'png'|'jpeg', thumb?: string}>} a plain colour when one colour is all there is
  */

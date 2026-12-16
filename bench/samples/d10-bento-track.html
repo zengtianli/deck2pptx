@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人年度总结 2025</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", sans-serif; background: #fdfcf8; color: #1a1a1a; overflow: hidden; }
+  .track { display: flex; width: 100vw; height: 100vh; transition: transform .5s ease; }
+  .slide { flex: 0 0 100vw; height: 100vh; padding: 48px 64px; display: flex; flex-direction: column; }
+  .slide h2 { font-size: 40px; margin-bottom: 24px; }
+  .bento { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 16px; }
+  .tile { border-radius: 24px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .tile .k { font-size: 15px; opacity: .7; }
+  .tile .v { font-size: 52px; font-weight: 800; line-height: 1; }
+  .tile .note { font-size: 14px; opacity: .75; }
+  .t-a { grid-column: span 2; grid-row: span 2; background: #1a1a1a; color: #fdfcf8; }
+  .t-a .v { font-size: 120px; }
+  .t-b { background: #ffd84d; }
+  .t-c { background: #c9e4ff; }
+  .t-d { grid-column: span 2; background: #ffd6e7; }
+  .t-e { background: #d7f5dc; }
+  .t-f { background: #ece6ff; grid-column: span 3; }
+  .timeline { position: relative; margin: 40px 0 0 20px; border-left: 3px solid #1a1a1a; }
+  .timeline .item { position: relative; padding: 0 0 28px 32px; }
+  .timeline .item::before { content: ""; position: absolute; left: -11px; top: 4px; width: 18px; height: 18px; background: #ffd84d; border: 3px solid #1a1a1a; border-radius: 50%; }
+  .timeline .m { font-weight: 800; font-size: 18px; }
+  .timeline .d { font-size: 18px; color: #444; margin-top: 4px; }
+  .books { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 12px; }
+  .book { aspect-ratio: 2/3; border-radius: 6px 14px 14px 6px; padding: 18px 14px; color: white; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: 6px 6px 0 #1a1a1a; }
+  .book b { font-size: 20px; line-height: 1.3; } .book small { margin-top: 8px; opacity: .8; }
+  .quote { font-size: 64px; font-weight: 800; line-height: 1.3; margin-top: 120px; }
+  .quote em { font-style: normal; background: #ffd84d; padding: 0 8px; }
+  .pager { position: fixed; right: 32px; bottom: 24px; display: flex; gap: 8px; }
+  .pager button { border: 2px solid #1a1a1a; background: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="track" id="track">
+  <div class="slide" style="justify-content:center">
+    <p style="font-size:20px;letter-spacing:.3em">YEAR IN REVIEW</p>
+    <h1 style="font-size:140px;font-weight:900;line-height:1">2025<br>我的一年</h1>
+  </div>
+
+  <div class="slide">
+    <h2>数字里的这一年</h2>
+    <div class="bento">
+      <div class="tile t-a"><span class="k">写下的代码提交</span><span class="v">2,318</span><span class="note">比 2024 多了 61%，最忙的是 6 月</span></div>
+      <div class="tile t-b"><span class="k">读完的书</span><span class="v">17</span><span class="note">目标 24</span></div>
+      <div class="tile t-c"><span class="k">跑步（公里）</span><span class="v">612</span><span class="note">一次半马</span></div>
+      <div class="tile t-d"><span class="k">去过的城市</span><span class="v">9</span><span class="note">杭州 · 成都 · 大理 · 东京 · 大阪 · 京都 · 上海 · 北京 · 厦门</span></div>
+      <div class="tile t-e"><span class="k">新学的技能</span><span class="v">3</span><span class="note">Rust、手冲、游泳</span></div>
+      <div class="tile t-f"><span class="k">最常听的歌</span><span class="v" style="font-size:36px">《晴天》· 周杰伦</span><span class="note">播放 214 次</span></div>
+      <div class="tile" style="background:#1a1a1a;color:#ffd84d"><span class="k">早起天数</span><span class="v">143</span><span class="note">6:30 之前</span></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <h2>几个节点</h2>
+    <div class="timeline">
+      <div class="item"><div class="m">2 月</div><div class="d">换到新团队，开始做推荐系统</div></div>
+      <div class="item"><div class="m">5 月</div><div class="d">第一个开源项目拿到 1k star</div></div>
+      <div class="item"><div class="m">8 月</div><div class="d">一个人去了日本 12 天</div></div>
+      <div class="item"><div class="m">10 月</div><div class="d">完成第一个半程马拉松，2 小时 04 分</div></div>
+      <div class="item"><div class="m">12 月</div><div class="d">写下这份总结</div></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <h2>今年最喜欢的 5 本书</h2>
+    <div class="books">
+      <div class="book" style="background:#2d6a4f"><b>置身事内</b><small>兰小欢</small></div>
+      <div class="book" style="background:#9d4edd"><b>人类简史</b><small>尤瓦尔·赫拉利</small></div>
+      <div class="book" style="background:#e85d04"><b>原则</b><small>瑞·达利欧</small></div>
+      <div class="book" style="background:#3a86ff"><b>The Pragmatic Programmer</b><small>Hunt &amp; Thomas</small></div>
+      <div class="book" style="background:#d00000"><b>活着</b><small>余华</small></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="quote">2026，<br>少一点<em>计划</em>，<br>多一点<em>开始</em>。</div>
+  </div>
+</div>
+<div class="pager"><button onclick="move(-1)">‹</button><button onclick="move(1)">›</button></div>
+<script>
+  const track = document.getElementById('track'); const n = track.children.length; let p = 0;
+  function move(d) { p = Math.max(0, Math.min(n - 1, p + d)); track.style.transform = `translateX(-${p * 100}vw)`; }
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
+</script>
+</body>
+</html>

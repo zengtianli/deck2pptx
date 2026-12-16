@@ -9,8 +9,15 @@ import { main } from '../src/cli.js';
 
 const CLI = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 
+test('uncertain pagination avoids a whole-deck promise', async t => {
+  const { deck, run } = await setup(t, { warnings: ['Slidev may load only part of the deck.'] });
+  const r = await run(deck);
+  assert.match(r.stdout, /words matched on detected slides/);
+  assert.doesNotMatch(r.stdout, /all words kept/);
+});
+
 /** A folder with a deck, and a way to run the command in it with a stand-in converter. */
-async function setup(t, { slides = [{ index: 1, title: 'T', text: 'x', notes: '', backdrop: false, warnings: [] }], warnings = [], check, fail } = {}) {
+async function setup(t, { slides = [{ index: 1, title: 'T', text: 'x', notes: '', backdrop: false, warnings: [] }], warnings = [], fonts = [], check, fail } = {}) {
   const dir = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'deck2pptx-cli-')));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   const deck = path.join(dir, 'deck.html');
@@ -19,7 +26,7 @@ async function setup(t, { slides = [{ index: 1, title: 'T', text: 'x', notes: ''
   const convert = async (input, opts) => {
     calls.push({ input, opts });
     if (fail) throw fail;
-    return { pptx: Buffer.from('PPTX'), slides, size: { w: 1920, h: 1080 }, warnings };
+    return { pptx: Buffer.from('PPTX'), slides, size: { w: 1920, h: 1080 }, warnings, fonts };
   };
   const verify = async () => check ?? {
     ok: true, warnings: [],
@@ -32,6 +39,16 @@ async function setup(t, { slides = [{ index: 1, title: 'T', text: 'x', notes: ''
   };
   return { dir, deck, run, calls };
 }
+
+test('font substitutions do not imply PingFang SC is missing', async t => {
+  const { deck, dir, run } = await setup(t, { fonts: [{ from: 'PingFang SC', to: 'Arial' }] });
+  const file = path.join(dir, 'report.md');
+  const r = await run(deck, '--report', file);
+  for (const text of [r.stdout, await fs.readFile(file, 'utf8')]) {
+    assert.match(text, /Fonts substituted for compatibility: PingFang SC/);
+    assert.doesNotMatch(text, /not on this computer/);
+  }
+});
 
 test('all kept: exit 0, file next to the deck, one line', async (t) => {
   const { dir, deck, run, calls } = await setup(t, { slides: [1, 2].map((index) => ({ index, title: '', text: 'x', warnings: [] })) });

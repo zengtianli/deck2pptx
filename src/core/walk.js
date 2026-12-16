@@ -3,7 +3,7 @@
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * @param {import('puppeteer-core').Page} page
+ * @param {import('puppeteer').Page} page
  * @param {number} count
  * @param {(index: number, how: string) => Promise<void>} visit called once or more per slide while it is on screen;
  *   more than once when the slide reveals its content step by step, so the last call sees the most

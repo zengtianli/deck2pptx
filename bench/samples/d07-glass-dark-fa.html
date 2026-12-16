@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimbus — Seed Pitch</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background:#05060a; color:#f1f5f9; overflow:hidden; }
+  .bg { position:fixed; inset:0; z-index:0; background:
+      radial-gradient(circle at 15% 20%, rgba(99,102,241,.45), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(236,72,153,.35), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(34,211,238,.30), transparent 50%); }
+  .slides { position:relative; z-index:1; width:100vw; height:100vh; }
+  .slide { position:absolute; inset:0; padding:7vh 7vw; display:flex; flex-direction:column; justify-content:center; opacity:0; transform:translateY(30px); transition:all .6s cubic-bezier(.2,.8,.2,1); pointer-events:none; }
+  .slide.active { opacity:1; transform:none; pointer-events:auto; }
+  .glass { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius:20px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  h1 { font-size:5.5rem; font-weight:800; letter-spacing:-.03em; }
+  h1 span { background:linear-gradient(90deg,#a5b4fc,#f0abfc,#67e8f9); -webkit-background-clip:text; color:transparent; }
+  h2 { font-size:3rem; font-weight:800; margin-bottom:2.5rem; }
+  .tagline { font-size:1.6rem; color:#cbd5e1; margin-top:1.2rem; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+  .card { padding:2rem; }
+  .card i { font-size:2rem; color:#a5b4fc; margin-bottom:1.2rem; display:block; }
+  .card h3 { font-size:1.35rem; margin-bottom:.6rem; }
+  .card p { color:#94a3b8; line-height:1.6; }
+  .stat { padding:2rem; text-align:center; }
+  .stat .n { font-size:3.4rem; font-weight:800; background:linear-gradient(180deg,#fff,#94a3b8); -webkit-background-clip:text; color:transparent; }
+  .stat .l { color:#94a3b8; margin-top:.4rem; }
+  .team { display:flex; gap:2rem; }
+  .member { flex:1; padding:2rem; display:flex; gap:1.2rem; align-items:center; }
+  .avatar { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#6366f1,#ec4899); display:grid; place-items:center; font-weight:800; font-size:1.5rem; flex-shrink:0; }
+  .ask { font-size:6rem; font-weight:800; }
+  .nav { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; gap:.6rem; z-index:5; }
+  .dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.25); }
+  .dot.on { background:#fff; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="slides">
+  <div class="slide active">
+    <div style="color:#a5b4fc;font-weight:600;letter-spacing:.2em;margin-bottom:1rem"><i class="fa-solid fa-cloud"></i> NIMBUS</div>
+    <h1>Weather data<br><span>for every farm.</span></h1>
+    <p class="tagline">Hyperlocal forecasts that small farms can actually afford.</p>
+  </div>
+  <div class="slide">
+    <h2>The problem</h2>
+    <div class="grid3">
+      <div class="glass card"><i class="fa-solid fa-cloud-showers-heavy"></i><h3>Forecasts are regional</h3><p>A 9 km grid misses the valley where the frost actually happens.</p></div>
+      <div class="glass card"><i class="fa-solid fa-sack-dollar"></i><h3>Stations are expensive</h3><p>A professional weather station costs $2,000+ plus yearly calibration.</p></div>
+      <div class="glass card"><i class="fa-solid fa-seedling"></i><h3>Losses are real</h3><p>One unexpected frost night can wipe out 30% of an orchard's yield.</p></div>
+    </div>
+  </div>
+  <div class="slide">
+    <h2>Traction</h2>
+    <div class="grid4">
+      <div class="glass stat"><div class="n">1,240</div><div class="l">paying farms</div></div>
+      <div class="glass stat"><div class="n">$41k</div><div class="l">MRR</div></div>
+      <div class="glass stat"><div class="n">22%</div><div class="l">MoM growth</div></div>
+      <div class="glass stat"><div class="n">3.1%</div><div class="l">monthly churn</div></div>
+    </div>
+  </div>
+  <div class="slide">
+    <h2>Team</h2>
+    <div class="team">
+      <div class="glass member"><div class="avatar">AK</div><div><h3>Ana Kovač</h3><p style="color:#94a3b8">CEO · ex-agronomist, 8 yrs at Bayer</p></div></div>
+      <div class="glass member"><div class="avatar">LM</div><div><h3>Leo Martins</h3><p style="color:#94a3b8">CTO · ML at ECMWF</p></div></div>
+      <div class="glass member"><div class="avatar">SR</div><div><h3>Sun Rui</h3><p style="color:#94a3b8">Hardware · 3 IoT products shipped</p></div></div>
+    </div>
+  </div>
+  <div class="slide" style="align-items:center;text-align:center">
+    <p style="color:#94a3b8;font-size:1.4rem">Raising</p>
+    <div class="ask"><span style="background:linear-gradient(90deg,#a5b4fc,#f0abfc);-webkit-background-clip:text;color:transparent">$2.5M Seed</span></div>
+    <p class="tagline"><i class="fa-regular fa-envelope"></i> ana@nimbus.farm</p>
+  </div>
+</div>
+<div class="nav" id="nav"></div>
+<script>
+  const S = document.querySelectorAll('.slide'); const nav = document.getElementById('nav'); let c = 0;
+  S.forEach((_, i) => { const d = document.createElement('div'); d.className = 'dot' + (i ? '' : ' on'); nav.appendChild(d); });
+  function go(n) { if (n < 0 || n >= S.length) return; S[c].classList.remove('active'); nav.children[c].classList.remove('on'); c = n; S[c].classList.add('active'); nav.children[c].classList.add('on'); }
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(c + 1); if (e.key === 'ArrowLeft') go(c - 1); });
+  let wheelLock = false;
+  document.addEventListener('wheel', e => { if (wheelLock) return; wheelLock = true; go(c + (e.deltaY > 0 ? 1 : -1)); setTimeout(() => wheelLock = false, 700); });
+</script>
+</body>
+</html>

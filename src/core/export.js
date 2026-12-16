@@ -83,7 +83,7 @@ export function deckLanguage(lang, text) {
 /**
  * Web fonts that are not installed here would be replaced by PowerPoint with whatever it likes, often a serif face for
  * a sans design. Choose a stand-in with a similar build that every computer with Office has.
- * @param {import('puppeteer-core').Page} bench an empty page, where only installed fonts count
+ * @param {import('puppeteer').Page} bench an empty page, where only installed fonts count
  * @param {string[]} html the frozen slides
  * @returns {Promise<Map<string, string>>} typeface -> stand-in
  */
@@ -198,7 +198,7 @@ function roomyCells(slideXml) {
 
 /**
  * Slides that hold a picture with nothing on it.
- * @param {import('puppeteer-core').Page} bench any page
+ * @param {import('puppeteer').Page} bench any page
  * @param {Buffer} pptx
  * @returns {Promise<Set<number>>} 0-based
  */
@@ -240,7 +240,7 @@ const REL_IMAGE = 'http://schemas.openxmlformats.org/officeDocument/2006/relatio
  * @param {Map<string, string>} swaps typefaces to replace
  * @param {string} [title] of the deck
  */
-export async function finishPptx(pptx, backdrops, east, swaps = new Map(), title = '') {
+export async function finishPptx(pptx, backdrops, east, swaps = new Map(), title = '', prose = []) {
   const zip = await JSZip.loadAsync(pptx);
   for (let i = 0; i < backdrops.length; i++) {
     const name = `ppt/slides/slide${i + 1}.xml`;
@@ -248,6 +248,18 @@ export async function finishPptx(pptx, backdrops, east, swaps = new Map(), title
     if (!file) throw fail('EXPORT_FAILED', `Slide ${i + 1} is missing from the PowerPoint file that was produced.`);
     // "No wrap" and "grow the box with the text" contradict each other in some programs.
     let body = tightLines(roomyCells(dropDoubledHighlights(fixText(await file.async('string'), east[i], swaps)))).replace(/(<a:bodyPr\b[^>]*wrap="none"[^>]*>)<a:spAutoFit\/>/g, '$1');
+
+    const key = (t) => t.replace(/\s/g, '').toUpperCase();
+    const flowing = new Set((prose[i] ?? []).map(key));
+    if (flowing.size) body = body.replace(/<p:sp>[\s\S]*?<\/p:sp>/g, (shape) => {
+      if (!shape.includes('<a:br')) return shape;
+      const text = [...shape.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((m) => unxml(m[1])).join('');
+      if (!flowing.has(key(text))) return shape;
+      // A wider fallback font can add a line that overlaps the next box.
+      return shape.replace('wrap="none"', 'wrap="square"')
+        .replace(/(<a:bodyPr\b[^>]*?)\/>/, '$1><a:normAutofit/></a:bodyPr>')
+        .replace(/<a:br\s*\/>/g, '');
+    });
 
     const { color, image, type } = backdrops[i] ?? {};
     let bg = '';

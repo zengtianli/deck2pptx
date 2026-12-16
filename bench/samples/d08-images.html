@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>团建方案 · 莫干山两日</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { scroll-snap-type: y mandatory; }
+  .page { height: 100vh; scroll-snap-align: start; position: relative; overflow: hidden; }
+</style>
+</head>
+<body class="font-sans text-gray-800">
+
+<section class="page">
+  <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80" class="absolute inset-0 w-full h-full object-cover" alt="山景">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+  <div class="absolute bottom-20 left-20 text-white">
+    <p class="text-lg tracking-widest mb-3">TEAM BUILDING 2025</p>
+    <h1 class="text-7xl font-bold">莫干山 · 两日团建</h1>
+    <p class="text-2xl mt-4 text-white/80">11 月 22 日 – 23 日 · 全员 36 人</p>
+  </div>
+</section>
+
+<section class="page bg-stone-50 flex items-center px-20 gap-16">
+  <div class="w-1/2">
+    <h2 class="text-5xl font-bold mb-6">住哪里</h2>
+    <p class="text-xl leading-relaxed text-gray-600 mb-6">整栋包下“竹里”民宿，12 间房，带会议室和露天平台。距离上海 2.5 小时车程。</p>
+    <ul class="space-y-3 text-lg">
+      <li>🏠 双人间 10 间，单人间 2 间</li>
+      <li>🍲 含两早一晚，晚餐是本地土菜</li>
+      <li>🔥 平台晚上可以烧烤、篝火</li>
+    </ul>
+  </div>
+  <div class="w-1/2 grid grid-cols-2 gap-4">
+    <img src="img/team.jpg" class="rounded-2xl h-64 w-full object-cover shadow-xl col-span-2" alt="民宿">
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800" class="rounded-2xl h-48 w-full object-cover shadow" alt="湖边">
+    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800" class="rounded-2xl h-48 w-full object-cover shadow" alt="竹林">
+  </div>
+</section>
+
+<section class="page bg-white px-20 py-16">
+  <h2 class="text-5xl font-bold mb-10">行程安排</h2>
+  <div class="grid grid-cols-2 gap-10">
+    <div>
+      <h3 class="text-2xl font-semibold text-emerald-700 mb-4">Day 1 · 周六</h3>
+      <div class="border-l-4 border-emerald-500 pl-6 space-y-4 text-lg">
+        <p><b>08:00</b> 公司楼下集合出发</p>
+        <p><b>11:00</b> 到达入住，午饭</p>
+        <p><b>14:00</b> 竹林徒步（约 6 公里）</p>
+        <p><b>18:30</b> 平台烧烤 + 年度小结</p>
+      </div>
+    </div>
+    <div>
+      <h3 class="text-2xl font-semibold text-sky-700 mb-4">Day 2 · 周日</h3>
+      <div class="border-l-4 border-sky-500 pl-6 space-y-4 text-lg">
+        <p><b>09:00</b> 2026 规划共创工作坊</p>
+        <p><b>12:00</b> 午饭</p>
+        <p><b>14:00</b> 自由活动 / 骑行</p>
+        <p><b>16:30</b> 返程</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page bg-slate-900 text-white flex items-center px-20 gap-12">
+  <div class="w-2/5">
+    <h2 class="text-5xl font-bold mb-6">报名小程序</h2>
+    <p class="text-xl text-slate-300 leading-relaxed">在企业微信里打开“团建报名”，选房型和饮食忌口。11 月 15 日截止。</p>
+  </div>
+  <figure class="w-3/5">
+    <img src="img/screenshot.png" class="rounded-xl shadow-2xl ring-1 ring-white/20" alt="报名页面截图">
+    <figcaption class="text-slate-400 text-sm mt-3 text-center">图：报名页面示意</figcaption>
+  </figure>
+</section>
+
+<section class="page bg-amber-50 flex flex-col items-center justify-center">
+  <h2 class="text-5xl font-bold mb-10">费用预算</h2>
+  <svg width="760" height="300" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="40" width="300" height="50" fill="#f59e0b" rx="6"/><text x="310" y="72" font-size="20" fill="#78350f">住宿 ¥ 21,600</text>
+    <rect x="0" y="110" width="180" height="50" fill="#fbbf24" rx="6"/><text x="190" y="142" font-size="20" fill="#78350f">餐饮 ¥ 12,960</text>
+    <rect x="0" y="180" width="110" height="50" fill="#fcd34d" rx="6"/><text x="120" y="212" font-size="20" fill="#78350f">大巴 ¥ 7,800</text>
+    <rect x="0" y="250" width="60" height="40" fill="#fde68a" rx="6"/><text x="70" y="278" font-size="20" fill="#78350f">其他 ¥ 3,640</text>
+  </svg>
+  <p class="text-2xl mt-8 font-semibold">合计 ¥ 46,000 · 人均 ¥ 1,278</p>
+</section>
+
+<section class="page flex items-center justify-center" style="background-image:url('img/team.jpg');background-size:cover;background-position:center">
+  <div class="bg-white/80 backdrop-blur rounded-3xl px-16 py-12 text-center">
+    <h2 class="text-6xl font-bold">一起出发吧 🚌</h2>
+    <p class="text-xl mt-4 text-gray-600">有问题找行政 @小周</p>
+  </div>
+</section>
+
+</body>
+</html>

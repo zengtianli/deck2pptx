@@ -84,7 +84,6 @@ export function installAgent() {
     }
   };
   const PATTERNS = [
-    ['svg[data-marpit-svg] > foreignObject > section'],
     ['deck-stage > *'],
     ['.slide'],
     ['.swiper-wrapper > .swiper-slide:not(.swiper-slide-duplicate)'],
@@ -176,7 +175,15 @@ export function installAgent() {
     } else {
       let single = null;
       const reveal = document.querySelector('.reveal > .slides');
-      if (reveal && reveal.querySelector('section')) {
+      const marp = query('svg[data-marpit-svg]');
+      if (marp.length) {
+        // Background and pagination are separate foreignObjects on the same slide.
+        found = marp.map((svg) => svg.querySelector('section[data-marpit-advanced-background="content"]')
+          ?? svg.querySelector('foreignObject > section') ?? svg);
+        // The words sit in one layer, which a split background makes narrower: the slide is the whole drawing.
+        A.frame = { marp: true };
+        how = 'Marp';
+      } else if (reveal && reveal.querySelector('section')) {
         // reveal.js: a section is only as tall as its words; the slide is the window it is shown in.
         A.frame = { window: reveal.parentElement, stage: reveal };
         found = innermost(query('.reveal > .slides section'));
@@ -227,17 +234,31 @@ export function installAgent() {
       }
     }
     A.slides = found;
+    if (document.querySelector('#slidev-app,.slidev-layout,.slidev-page')) A.doubt = 'slidev';
     return { count: found.length, how, doubt: A.doubt, sizes: found.map((e) => A.sizeOf(e)) };
   };
+  const marpSvg = (s) => s.closest('svg[data-marpit-svg]') ?? s;
+  /** A Marp slide as drawn: its size in the drawing's own units, and where the drawing puts it on screen. */
+  const marpView = (s) => {
+    const svg = marpSvg(s);
+    const r = svg.getBoundingClientRect();
+    const vb = svg.viewBox?.baseVal;
+    const m = svg.getScreenCTM?.();
+    // Letterboxed into a larger box: only the matrix knows where the slide itself is.
+    if (!vb?.width || !vb?.height || !m?.a || !m?.d) return { w: r.width, h: r.height, zoom: 1, box: r };
+    return { w: vb.width, h: vb.height, zoom: m.a, box: new DOMRect(m.e + vb.x * m.a, m.f + vb.y * m.d, vb.width * m.a, vb.height * m.d) };
+  };
   /** How much larger than designed the reveal.js stage is drawn. */
-  const zoom = () => A.frame.stage.getBoundingClientRect().width / (A.frame.stage.offsetWidth || 1) || 1;
-  const frameBox = () => {
+  const zoom = (s) => A.frame.marp ? marpView(s).zoom : A.frame.stage.getBoundingClientRect().width / (A.frame.stage.offsetWidth || 1) || 1;
+  const frameBox = (s) => {
+    if (A.frame.marp) return marpView(s).box;
     const r = A.frame.window.getBoundingClientRect();
     const left = Math.max(0, r.left);
     const top = Math.max(0, r.top);
     return new DOMRect(left, top, Math.min(innerWidth, r.right) - left, Math.min(innerHeight, r.bottom) - top);
   };
-  A.sizeOf = (e) => A.frame ? { w: Math.round(frameBox().width / zoom()), h: Math.round(frameBox().height / zoom()) } : (e === document.body ? { w: innerWidth, h: innerHeight } : { w: e.offsetWidth || 0, h: e.offsetHeight || 0 });
+  A.sizeOf = (e) => A.frame?.marp ? { w: Math.round(marpView(e).w), h: Math.round(marpView(e).h) } :
+    A.frame ? { w: Math.round(frameBox(e).width / zoom(e)), h: Math.round(frameBox(e).height / zoom(e)) } : (e === document.body ? { w: innerWidth, h: innerHeight } : { w: e.offsetWidth || 0, h: e.offsetHeight || 0 });
 
   // ---- which slide is on screen --------------------------------------------------------------------------------
   const shown = (e) => {
@@ -387,7 +408,7 @@ export function installAgent() {
     }
     for (let p = up(s); p && p !== document.documentElement; p = up(p)) {
       const cs = getComputedStyle(p);
-      const props = A.frame ? { opacity: '1', visibility: 'visible' } : { transform: 'none', translate: 'none', opacity: '1', visibility: 'visible', overflow: 'visible' };
+      const props = A.frame && !A.frame.marp ? { opacity: '1', visibility: 'visible' } : { transform: 'none', translate: 'none', opacity: '1', visibility: 'visible', overflow: 'visible' };
       if (cs.display === 'none') props.display = 'block';
       force(p, props);
     }
@@ -402,7 +423,7 @@ export function installAgent() {
     s.style.setProperty('z-index', '1', 'important');
     let r = s.getBoundingClientRect();
     if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) {
-      const { w, h } = A.sizeOf(s);
+      const { w, h } = A.frame?.marp ? { w: s.offsetWidth, h: s.offsetHeight } : A.sizeOf(s);
       for (const [k, v] of Object.entries({ position: 'fixed', left: '0', top: '0', right: 'auto', bottom: 'auto', margin: '0', width: `${w}px`, height: `${h}px` })) {
         s.style.setProperty(k, v, 'important');
       }
@@ -471,7 +492,7 @@ export function installAgent() {
     const h = Math.max(0, Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top));
     return (w * h) / Math.max(1, box.width * box.height);
   };
-  const boxOf = (s) => A.pages ? new DOMRect(0, A.pages[A.now].top - scrollY, innerWidth, innerHeight) : A.frame ? frameBox() : (s === document.body ? new DOMRect(0, 0, innerWidth, innerHeight) : s.getBoundingClientRect());
+  const boxOf = (s) => A.pages ? new DOMRect(0, A.pages[A.now].top - scrollY, innerWidth, innerHeight) : A.frame ? frameBox(s) : (s === document.body ? new DOMRect(0, 0, innerWidth, innerHeight) : s.getBoundingClientRect());
 
   /** Sort the parts of a slide into "belongs to the backdrop" and "is content". */
   const planBackdrop = (s) => {
@@ -517,7 +538,7 @@ export function installAgent() {
       if (SKIP.test(e.tagName) || A.slides.some((o) => o !== s && within(e, o))) return false;
       const r = e.getBoundingClientRect();
       if (r.width < 2 || r.height < 2 || shown(e) < 0.02) return false;
-      if (within(e, s) && !A.pages) return true;
+      if ((within(e, s) || (A.frame?.marp && within(e, marpSvg(s)))) && !A.pages) return true;
       const part = rectIn(r, box);
       return part > 0 && (A.pages || part >= 0.5 || getComputedStyle(e).pointerEvents === 'none');
     });
@@ -605,6 +626,9 @@ export function installAgent() {
     const outside = (e) => {
       for (const c of elems(e)) {
         if (c === s || SKIP.test(c.tagName)) continue;
+        // Marp's sibling background may contain an accessible figure caption.
+        if (c.parentElement === s.closest('svg[data-marpit-svg]') &&
+            c.querySelector('section[data-marpit-advanced-background="background"]')) continue;
         if (within(s, c)) {
           if (own(c)) mark(c, 'data-d2p-own');
           outside(c);
@@ -645,7 +669,14 @@ export function installAgent() {
     if (e.tagName === 'VIDEO') e.controls = false;
     e.setAttribute('data-d2p-alone', '');
     shot.marked.push([e, 'data-d2p-alone']);
+    // Chrome paints nothing of the HTML inside a hidden drawing (Marp slides are drawings), even what is visible.
+    for (let p = e.parentElement; p; p = p.parentElement) {
+      if (!(p instanceof SVGElement)) continue;
+      p.setAttribute('data-d2p-carry', '');
+      shot.marked.push([p, 'data-d2p-carry']);
+    }
     shot.style.textContent = `*,*::before,*::after{visibility:hidden!important;transition:none!important}html,body{background:transparent!important}
+      [data-d2p-carry]{visibility:visible!important}
       [data-d2p-alone],[data-d2p-alone] *{visibility:visible!important}`;
     document.head.append(shot.style);
     const r = e.getBoundingClientRect();
@@ -863,11 +894,49 @@ export function installAgent() {
 
   A.shots = [];
   let idSeq = 0;
+  /** 0..1, for any colour Chrome writes out: rgb(), rgba(), and the newer forms with "/ alpha". */
+  const alphaOf = (c) => {
+    const m = /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/.exec(c) ?? /\/\s*([\d.]+)(%?)\s*\)$/.exec(c);
+    return m ? parseFloat(m[1]) / (m[2] ? 100 : 1) : c === 'transparent' ? 0 : 1;
+  };
+  let mixer = null;
+  /**
+   * A see-through row colour as it looks over what is behind the table. PowerPoint would lay it on white instead, as
+   * the page colour is in the backdrop. Null when what is behind is not one plain colour of the slide itself, and the
+   * cell is then left clear, as before.
+   */
+  const paints = (cs) => cs.backgroundImage !== 'none' || alphaOf(cs.backgroundColor) > 0;
+  const layer = (cs) => /absolute|fixed/.test(cs.position) && paints(cs);
+  const overTable = (color, row, root) => {
+    const layers = [color];
+    for (let p = row.parentElement; p; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.backgroundImage !== 'none') return null;
+      const a = alphaOf(cs.backgroundColor);
+      if (a > 0) layers.unshift(cs.backgroundColor);
+      // Something drawn over this colour and under the table: what is behind the row cannot be told from here.
+      if (['::before', '::after'].some((w) => { const ps = getComputedStyle(p, w); return ps.content !== 'none' && layer(ps); })) return null;
+      if (a === 1) {
+        mixer ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        mixer.clearRect(0, 0, 1, 1);
+        for (const l of layers) {
+          mixer.fillStyle = l;
+          mixer.fillRect(0, 0, 1, 1);
+        }
+        const [r, g, b] = mixer.getImageData(0, 0, 1, 1).data;
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+      for (let b = p.previousElementSibling; b; b = b.previousElementSibling) if (layer(getComputedStyle(b))) return null;
+      // Past the slide the colour may come from a layer beside it (reveal.js backgrounds, Marp background layers).
+      if (p === root) return null;
+    }
+    return null;
+  };
 
   /** Gradient-filled and stroke-only text: give it a colour that PowerPoint can show. */
   const fixInk = (el, e, cs) => {
     const fill = cs.webkitTextFillColor;
-    if (fill === cs.color) return;
+    if (fill === cs.color && !/rgba\(.*, 0\)/.test(fill)) return;
     if (!/rgba\(.*, 0\)|transparent/.test(fill)) {
       el.style.color = fill;
       return;
@@ -1109,7 +1178,13 @@ export function installAgent() {
       el.setAttribute('style', `${el.getAttribute('style')};${styleText(cs, parentCs, false, { replaced: true })}`);
       return standAlone(el, cs, autoMargins(n, cs));
     }
-    const picture = /^(canvas|video|iframe|object|embed)$/.test(tag);
+    // Inline images disappear inside dom-to-pptx text runs. Capture the enclosing
+    // paragraph or list as a unit, including its spacing and punctuation.
+    // Not in a table: dom-to-pptx writes only the words of a cell, so a picture there would be lost.
+    const formula = !n.closest('td,th') && (n.matches('.katex-display,.katex') || (n !== ctx.root &&
+      (n.matches('ol,ul,p') && n.querySelector('.katex') ||
+       n.matches('div,span') && n.querySelector(':scope > .katex'))));
+    const picture = formula || /^(canvas|video|iframe|object|embed)$/.test(tag);
     const noBullets = /^(ul|ol)$/.test(tag) && (cs.listStyleType === 'none' || [...n.children].some((c) => c.tagName === 'LI' && getComputedStyle(c).listStyleType === 'none'));
     if (noBullets) (ctx.flatLists ??= new Set()).add(n);
     if (picture) tag = 'img';
@@ -1141,12 +1216,29 @@ export function installAgent() {
     if (cs.position === 'sticky') el.style.position = 'relative';
     if (text) {
       el.style.fontFamily = fontList(cs, n.textContent);
-      if (cs.webkitTextFillColor !== cs.color) fixInk(el, n, cs);
+      if (cs.webkitTextFillColor !== cs.color || /rgba\(.*, 0\)/.test(cs.color)) fixInk(el, n, cs);
       const draws = heavy(cs);
       if ((draws && LETTER.test(n.textContent) && drawnBy(draws, n.textContent)) || (/^H[3-6]$/.test(n.tagName) && cs.fontWeight === '500')) el.style.fontWeight = '700';
     }
     if (/text/.test(cs.webkitBackgroundClip || cs.backgroundClip)) el.style.background = 'none';
 
+    if (/^(td|th)$/.test(tag) && cs.backgroundColor === 'rgba(0, 0, 0, 0)') {
+      for (let row = n.parentElement; row && /^(TR|THEAD|TBODY|TFOOT)$/.test(row.tagName); row = row.parentElement) {
+        const color = getComputedStyle(row).backgroundColor;
+        if (color !== 'rgba(0, 0, 0, 0)') {
+          const fill = alphaOf(color) < 1 ? overTable(color, row, ctx.root) : color;
+          if (fill) el.style.backgroundColor = fill;
+          break;
+        }
+      }
+    }
+    if (formula) {
+      el.style.padding = '0';
+      el.style.border = 'none';
+      el.style.background = 'none';
+      el.style.width = n.offsetWidth + 'px';
+      el.style.height = n.offsetHeight + 'px';
+    }
     if (picture) {
       let src = null;
       if (tag === 'img' && n.tagName === 'CANVAS') {
@@ -1302,11 +1394,30 @@ export function installAgent() {
     }
     if (A.frame) {
       const r = s.getBoundingClientRect();
-      const box = frameBox();
-      Object.assign(inFrame, { left: `${(r.left - box.left) / zoom()}px`, top: `${(r.top - box.top) / zoom()}px`, width: `${s.offsetWidth}px`, height: `${s.offsetHeight}px`, overflow: 'visible' });
+      const box = frameBox(s);
+      Object.assign(inFrame, { left: `${(r.left - box.left) / zoom(s)}px`, top: `${(r.top - box.top) / zoom(s)}px`, width: `${s.offsetWidth}px`, height: `${s.offsetHeight}px`, overflow: 'visible' });
       root = document.createElement('div');
       root.setAttribute('style', `position:absolute;left:0;top:0;width:${size.w}px;height:${size.h}px;overflow:hidden;z-index:0`);
       root.append(el);
+      const part = (kind) => A.frame.marp && marpSvg(s).querySelector(`section[data-marpit-advanced-background="${kind}"]`);
+      const lay = (from, extra) => {
+        const copy = freeze(from, null, { root: from, broken: ctx.broken });
+        const lr = from.getBoundingClientRect();
+        const place = { position: 'absolute', 'box-sizing': 'border-box', left: `${(lr.left - box.left) / zoom(s)}px`, top: `${(lr.top - box.top) / zoom(s)}px`,
+          right: 'auto', bottom: 'auto', margin: '0', width: `${from.offsetWidth}px`, height: `${from.offsetHeight}px`, transform: 'none', ...extra };
+        for (const [k, v] of Object.entries(place)) copy.style.setProperty(k, v);
+        return copy;
+      };
+      // Marp draws the page number of a slide with a background image in a layer of its own.
+      const marks = part('pseudo');
+      // Only when it has words: otherwise it stays in the backdrop (see openBackdrop) and is not drawn twice.
+      if (marks && (pseudoText(marks, '::before') || pseudoText(marks, '::after'))) {
+        const copy = lay(marks, { background: 'none', 'z-index': '1' });
+        if (copy.childNodes.length) root.append(copy);
+      }
+      // Its background pictures are a layer too. With no backdrop photograph they would be lost: keep them as pictures.
+      const behind = !bake && part('background');
+      if (behind) root.prepend(lay(behind, { 'z-index': '0' }));
     }
     const set = {
       position: 'absolute', 'box-sizing': 'border-box', left: '0', top: '0', right: 'auto', bottom: 'auto', margin: '0', width: `${size.w}px`, height: `${size.h}px`,

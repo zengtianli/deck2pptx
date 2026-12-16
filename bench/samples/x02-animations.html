@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 客服上线三个月</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body { font-family: "PingFang SC", sans-serif; background: #020617; color: #e2e8f0; }
+  canvas#particles { position: fixed; inset: 0; z-index: 0; }
+  section { position: relative; z-index: 1; height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 10vw; text-align: center; }
+  .reveal-up { opacity: 0; transform: translateY(40px); transition: all .8s ease; }
+  .reveal-up.visible { opacity: 1; transform: none; }
+  .delay-1 { transition-delay: .2s; } .delay-2 { transition-delay: .4s; } .delay-3 { transition-delay: .6s; }
+  h1 { font-size: 72px; font-weight: 800; }
+  h2 { font-size: 48px; font-weight: 800; margin-bottom: 40px; }
+  .typing { font-family: "SF Mono", Menlo, monospace; font-size: 26px; color: #38bdf8; border-right: 3px solid #38bdf8; white-space: nowrap; overflow: hidden; width: 0; animation: type 3s steps(22) 1s forwards, blink .8s step-end infinite; }
+  @keyframes type { to { width: 22ch; } }
+  @keyframes blink { 50% { border-color: transparent; } }
+  .counters { display: flex; gap: 60px; }
+  .counter .num { font-size: 96px; font-weight: 800; color: #38bdf8; }
+  .counter .lab { font-size: 20px; color: #94a3b8; }
+  .float { animation: float 4s ease-in-out infinite; display: inline-block; font-size: 80px; }
+  @keyframes float { 50% { transform: translateY(-20px); } }
+  .bars { display: flex; align-items: flex-end; gap: 24px; height: 320px; }
+  .bar { width: 80px; background: linear-gradient(to top, #0ea5e9, #a78bfa); border-radius: 10px 10px 0 0; height: 0; transition: height 1.2s cubic-bezier(.2,.8,.2,1); position: relative; }
+  .bar span { position: absolute; bottom: -32px; left: 0; right: 0; font-size: 16px; color: #94a3b8; }
+  .bar b { position: absolute; top: -30px; left: 0; right: 0; font-size: 18px; }
+  .pulse { animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(56,189,248,.6); } 50% { box-shadow: 0 0 0 24px rgba(56,189,248,0); } }
+  .cta { margin-top: 40px; padding: 18px 48px; background: #0ea5e9; color: #fff; border-radius: 999px; font-size: 22px; font-weight: 700; }
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<section>
+  <div class="float reveal-up">🤖</div>
+  <h1 class="reveal-up delay-1">AI 客服上线三个月</h1>
+  <p class="typing" style="margin-top:24px">咨询量翻倍，人工反而少了。</p>
+</section>
+
+<section>
+  <h2 class="reveal-up">三个数字</h2>
+  <div class="counters">
+    <div class="counter reveal-up delay-1"><div class="num" data-target="68">0</div><div class="lab">% 问题自动解决</div></div>
+    <div class="counter reveal-up delay-2"><div class="num" data-target="11">0</div><div class="lab">秒 平均首次响应</div></div>
+    <div class="counter reveal-up delay-3"><div class="num" data-target="4.6">0</div><div class="lab">分 满意度（5 分制）</div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="reveal-up">每周咨询量（千次）</h2>
+  <div class="bars">
+    <div class="bar" data-h="120"><b>12</b><span>第1周</span></div>
+    <div class="bar" data-h="150"><b>15</b><span>第2周</span></div>
+    <div class="bar" data-h="190"><b>19</b><span>第4周</span></div>
+    <div class="bar" data-h="230"><b>23</b><span>第8周</span></div>
+    <div class="bar" data-h="280"><b>28</b><span>第12周</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="reveal-up">下一步</h2>
+  <p class="reveal-up delay-1" style="font-size:26px;line-height:1.9;color:#cbd5e1">接入订单系统，让 AI 直接查物流、办退款<br>人工坐席转做复杂投诉和大客户</p>
+  <div class="cta pulse reveal-up delay-2">一起推进 →</div>
+</section>
+
+<script>
+  // particles background
+  const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
+  let W, H, P = [];
+  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 90; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .6, vy: (Math.random() - .5) * .6 });
+  (function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      ctx.fillStyle = 'rgba(56,189,248,.7)'; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 7); ctx.fill();
+    }
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = Math.hypot(dx, dy);
+      if (d < 120) { ctx.strokeStyle = `rgba(56,189,248,${.25 * (1 - d / 120)})`; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); }
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // reveal on scroll + count up + bars grow
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.querySelectorAll('.reveal-up').forEach(el => el.classList.add('visible'));
+      if (en.target.matches('.reveal-up')) en.target.classList.add('visible');
+      en.target.querySelectorAll('.num[data-target]').forEach(el => {
+        const t = parseFloat(el.dataset.target), dec = String(t).includes('.') ? 1 : 0; let s = null;
+        const step = ts => { s ??= ts; const k = Math.min(1, (ts - s) / 1500); el.textContent = (t * k).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      });
+      en.target.querySelectorAll('.bar').forEach(b => b.style.height = b.dataset.h + 'px');
+    });
+  }, { threshold: .4 });
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

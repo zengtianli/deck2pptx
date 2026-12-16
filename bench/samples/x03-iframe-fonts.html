@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>门店新品发布 · 冬季菜单</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Playfair+Display:ital,wght@0,700;1,400&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<style>
+  body { margin: 0; background: #2b1d16; }
+  .slide { width: 1280px; height: 720px; margin: 0 auto 30px; position: relative; overflow: hidden; color: #fdf6ec; background: #3d2a20; padding: 60px 80px; box-sizing: border-box; }
+  .slide:first-child { background: radial-gradient(circle at 30% 40%, #8b4513 0%, #3d2a20 60%); }
+  h1 { font-family: 'Ma Shan Zheng', cursive; font-size: 120px; margin: 120px 0 0; font-weight: normal; }
+  h2 { font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 56px; margin: 0 0 30px; font-weight: normal; }
+  .en { font-family: 'Playfair Display', serif; font-style: italic; font-size: 32px; color: #e8c39e; }
+  .material-symbols-outlined { font-size: 48px; vertical-align: middle; color: #e8c39e; }
+  .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .item { background: rgba(255,255,255,.06); border-radius: 16px; padding: 28px; }
+  .item h3 { font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 30px; margin: 12px 0 8px; font-weight: normal; }
+  .item .price { font-family: 'Playfair Display', serif; font-size: 36px; color: #f4a261; }
+  .item p { color: #d6c3b0; font-size: 17px; line-height: 1.6; }
+  .frames { display: flex; gap: 30px; }
+  iframe { border: 0; border-radius: 12px; background: #000; }
+  video { border-radius: 12px; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <h1>冬日暖饮</h1>
+  <p class="en">The Winter Menu, 2025</p>
+  <p style="font-family:'ZCOOL KuaiLe';font-size:28px;margin-top:40px">门店新品培训 · 12 月 1 日起全国上市</p>
+</div>
+
+<div class="slide">
+  <h2><span class="material-symbols-outlined">local_cafe</span> 三款新品</h2>
+  <div class="menu">
+    <div class="item"><span class="material-symbols-outlined">coffee</span><h3>桂花酒酿拿铁</h3><div class="price">¥ 26</div><p>酒酿发酵香气，桂花糖浆 15ml，建议热饮。</p></div>
+    <div class="item"><span class="material-symbols-outlined">emoji_food_beverage</span><h3>烤红薯燕麦奶</h3><div class="price">¥ 24</div><p>现烤红薯泥打底，燕麦奶 240ml，不加糖。</p></div>
+    <div class="item"><span class="material-symbols-outlined">icecream</span><h3>姜汁焦糖布丁</h3><div class="price">¥ 18</div><p>甜品柜陈列，每日限量 30 份。</p></div>
+  </div>
+</div>
+
+<div class="slide">
+  <h2><span class="material-symbols-outlined">play_circle</span> 出品视频 &amp; 门店地图</h2>
+  <div class="frames">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="出品教学" allowfullscreen></iframe>
+    <iframe width="500" height="315" src="https://www.openstreetmap.org/export/embed.html?bbox=120.12%2C30.24%2C120.20%2C30.29&amp;layer=mapnik" title="门店地图"></iframe>
+  </div>
+  <p style="margin-top:24px;font-size:20px;color:#d6c3b0">视频时长 4 分钟，请所有咖啡师上岗前看完。</p>
+</div>
+
+<div class="slide">
+  <h2><span class="material-symbols-outlined">checklist</span> 上市前检查</h2>
+  <ul style="font-size:26px;line-height:2;color:#fdf6ec">
+    <li>物料到店：桂花糖浆、酒酿、红薯泥（冷冻）</li>
+    <li>价签与菜单板更换</li>
+    <li>每位咖啡师完成 3 杯试做并拍照上传</li>
+  </ul>
+  <video src="img/nonexistent-promo.mp4" width="320" controls poster="img/team.jpg" style="position:absolute;right:80px;bottom:60px"></video>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>城市内涝治理：从工程到韧性</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <style>
+    .reveal { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; text-transform: none; }
+    .reveal .tag { display:inline-block; background:#0ea5e9; color:#fff; border-radius:6px; padding:2px 10px; font-size:.5em; vertical-align: middle; }
+    .reveal table { font-size: .6em; }
+    .reveal .two-col { display:flex; gap: 40px; text-align:left; }
+    .reveal .two-col > div { flex:1; }
+    .reveal small.src { color:#64748b; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section data-background-gradient="linear-gradient(to bottom right, #0c4a6e, #0369a1)">
+      <h1 style="color:#fff">城市内涝治理</h1>
+      <h3 style="color:#bae6fd">从“工程排水”到“韧性城市”</h3>
+      <p style="color:#e0f2fe;font-size:.6em">市政规划研讨会 · 2025.11</p>
+    </section>
+
+    <section>
+      <h2>为什么还在淹？</h2>
+      <ul>
+        <li class="fragment">管网设计标准偏低：老城区多为 1 年一遇</li>
+        <li class="fragment">硬化率上升，径流系数从 0.4 涨到 0.75</li>
+        <li class="fragment">极端降雨频率增加，短历时暴雨强度增大</li>
+        <li class="fragment">河湖水位顶托，排口“排不出去”</li>
+      </ul>
+      <aside class="notes">这里停一下，问大家所在城市去年淹过几次。</aside>
+    </section>
+
+    <section>
+      <section>
+        <h2>三类措施</h2>
+        <p>向下按 ↓ 看每一类的细节</p>
+      </section>
+      <section>
+        <h3>源头减排 <span class="tag">海绵</span></h3>
+        <p>透水铺装、下凹绿地、雨水花园、绿色屋顶</p>
+      </section>
+      <section>
+        <h3>过程控制 <span class="tag">管网</span></h3>
+        <p>管网提标改造、调蓄池、深隧</p>
+      </section>
+      <section>
+        <h3>系统治理 <span class="tag">河湖</span></h3>
+        <p>河道拓宽、泵站扩容、预报预警与调度</p>
+      </section>
+    </section>
+
+    <section>
+      <h2>标准对比</h2>
+      <table>
+        <thead><tr><th>城市类型</th><th>管网重现期</th><th>内涝防治重现期</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>超大城市</td><td>3–5 年</td><td>100 年</td><td>中心城区取上限</td></tr>
+          <tr><td>特大城市</td><td>3–5 年</td><td>50–100 年</td><td></td></tr>
+          <tr><td>大城市</td><td>2–5 年</td><td>50 年</td><td></td></tr>
+          <tr><td>中等及小城市</td><td>2–3 年</td><td>30 年</td><td>可适当降低</td></tr>
+        </tbody>
+      </table>
+      <small class="src">来源：GB 50014-2021《室外排水设计标准》</small>
+    </section>
+
+    <section>
+      <h2>调度模型示例</h2>
+      <pre><code class="language-python" data-line-numbers="3-5">def pump_schedule(level, forecast):
+    """根据前池水位和降雨预报决定开机台数"""
+    if forecast.max_intensity > 50:   # mm/h
+        return min(level_to_pumps(level) + 1, MAX_PUMPS)
+    return level_to_pumps(level)</code></pre>
+    </section>
+
+    <section data-background-color="#f0f9ff">
+      <div class="two-col">
+        <div>
+          <h3>短期（1–2 年）</h3>
+          <p>易涝点清单化，一点一策；泵站自动化改造</p>
+        </div>
+        <div>
+          <h3>中长期（3–5 年）</h3>
+          <p>片区系统化方案，海绵城市连片建设，深隧论证</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-background-gradient="linear-gradient(to bottom right, #0c4a6e, #0369a1)">
+      <h2 style="color:#fff">谢谢！</h2>
+      <p style="color:#bae6fd">问题与讨论</p>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({ hash: true, slideNumber: 'c/t', plugins: [ RevealHighlight, RevealNotes ] });
+</script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+[
+  {
+    "id": "01",
+    "pages": 16,
+    "blank": 0,
+    "kept": 2531,
+    "chars": 2531,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "02",
+    "pages": 8,
+    "blank": 0,
+    "kept": 1192,
+    "chars": 1192,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "03",
+    "pages": 10,
+    "blank": 0,
+    "kept": 1932,
+    "chars": 1932,
+    "percent": 100,
+    "review": [
+      2,
+      7
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "05",
+    "pages": 5,
+    "blank": 0,
+    "kept": 313,
+    "chars": 313,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "06",
+    "pages": 31,
+    "blank": 0,
+    "kept": 3375,
+    "chars": 3375,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "07",
+    "pages": 10,
+    "blank": 0,
+    "kept": 3522,
+    "chars": 3522,
+    "percent": 100,
+    "review": [
+      3
+    ],
+    "warnings": 0
+  },
+  {
+    "id": "09",
+    "pages": 8,
+    "blank": 0,
+    "kept": 1251,
+    "chars": 1251,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "10",
+    "pages": 27,
+    "blank": 0,
+    "kept": 4546,
+    "chars": 4546,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "11",
+    "pages": 28,
+    "blank": 0,
+    "kept": 3273,
+    "chars": 3273,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "12",
+    "pages": 8,
+    "blank": 0,
+    "kept": 4216,
+    "chars": 4216,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "13",
+    "pages": 10,
+    "blank": 0,
+    "kept": 4448,
+    "chars": 4449,
+    "percent": 99.978,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "14",
+    "pages": 3,
+    "blank": 0,
+    "kept": 620,
+    "chars": 620,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "15",
+    "pages": 12,
+    "blank": 0,
+    "kept": 2702,
+    "chars": 2702,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "17",
+    "pages": 1,
+    "blank": 0,
+    "kept": 669,
+    "chars": 669,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "18",
+    "pages": 1,
+    "blank": 0,
+    "kept": 619,
+    "chars": 619,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "19",
+    "pages": 11,
+    "blank": 0,
+    "kept": 1696,
+    "chars": 1697,
+    "percent": 99.941,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "20",
+    "pages": 10,
+    "blank": 0,
+    "kept": 4461,
+    "chars": 4462,
+    "percent": 99.978,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "21",
+    "pages": 7,
+    "blank": 0,
+    "kept": 887,
+    "chars": 887,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "22",
+    "pages": 2,
+    "blank": 0,
+    "kept": 380,
+    "chars": 380,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h01",
+    "pages": 10,
+    "blank": 0,
+    "kept": 3457,
+    "chars": 3457,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h02",
+    "pages": 10,
+    "blank": 0,
+    "kept": 4265,
+    "chars": 4265,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h03",
+    "pages": 10,
+    "blank": 0,
+    "kept": 4755,
+    "chars": 4755,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h04",
+    "pages": 28,
+    "blank": 0,
+    "kept": 3603,
+    "chars": 3603,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h05",
+    "pages": 4,
+    "blank": 0,
+    "kept": 321,
+    "chars": 321,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h06",
+    "pages": 13,
+    "blank": 0,
+    "kept": 2459,
+    "chars": 2459,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h07",
+    "pages": 7,
+    "blank": 0,
+    "kept": 887,
+    "chars": 887,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h08",
+    "pages": 41,
+    "blank": 0,
+    "kept": 4569,
+    "chars": 4569,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "h09",
+    "pages": 5,
+    "blank": 0,
+    "kept": 4677,
+    "chars": 4677,
+    "percent": 100,
+    "review": [],
+    "warnings": 1
+  },
+  {
+    "id": "h10",
+    "error": "NO_SLIDES"
+  },
+  {
+    "id": "d01-claude-tailwind-nav",
+    "pages": 7,
+    "blank": 0,
+    "kept": 551,
+    "chars": 551,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 7,
+      "blank": 6
+    }
+  },
+  {
+    "id": "d02-chartjs-scroll",
+    "pages": 5,
+    "blank": 0,
+    "kept": 279,
+    "chars": 279,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 5,
+      "blank": 0
+    }
+  },
+  {
+    "id": "d03-code-dark-scaled",
+    "pages": 6,
+    "blank": 0,
+    "kept": 1450,
+    "chars": 1450,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 6,
+      "blank": 5
+    }
+  },
+  {
+    "id": "d04-revealjs",
+    "pages": 10,
+    "blank": 0,
+    "kept": 540,
+    "chars": 540,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 11,
+      "blank": 10
+    }
+  },
+  {
+    "id": "d05-chatgpt-scroll-table",
+    "pages": 6,
+    "blank": 0,
+    "kept": 766,
+    "chars": 766,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 6,
+      "blank": 0
+    }
+  },
+  {
+    "id": "d06-poster-absolute",
+    "pages": 5,
+    "blank": 0,
+    "kept": 131,
+    "chars": 135,
+    "percent": 97.037,
+    "review": [
+      3
+    ],
+    "warnings": 0,
+    "upstream": {
+      "pages": 5,
+      "blank": 4
+    }
+  },
+  {
+    "id": "d07-glass-dark-fa",
+    "pages": 5,
+    "blank": 0,
+    "kept": 506,
+    "chars": 506,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 5,
+      "blank": 4
+    }
+  },
+  {
+    "id": "d08-images",
+    "pages": 6,
+    "blank": 0,
+    "kept": 355,
+    "chars": 355,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 6,
+      "blank": 0
+    }
+  },
+  {
+    "id": "d09-svg-mermaid",
+    "pages": 5,
+    "blank": 0,
+    "kept": 323,
+    "chars": 323,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 5,
+      "blank": 0
+    }
+  },
+  {
+    "id": "d10-bento-track",
+    "pages": 5,
+    "blank": 0,
+    "kept": 324,
+    "chars": 324,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 5,
+      "blank": 0
+    }
+  },
+  {
+    "id": "d11-katex-academic",
+    "pages": 5,
+    "blank": 0,
+    "kept": 638,
+    "chars": 889,
+    "percent": 71.766,
+    "review": [
+      2,
+      3,
+      5
+    ],
+    "warnings": 0,
+    "upstream": {
+      "pages": 5,
+      "blank": 0
+    }
+  },
+  {
+    "id": "x01-long-overflow",
+    "pages": 4,
+    "blank": 0,
+    "kept": 1452,
+    "chars": 1452,
+    "percent": 100,
+    "review": [],
+    "warnings": 0
+  },
+  {
+    "id": "x02-animations",
+    "pages": 4,
+    "blank": 0,
+    "kept": 134,
+    "chars": 134,
+    "percent": 100,
+    "review": [],
+    "warnings": 0,
+    "upstream": {
+      "pages": 4,
+      "blank": 2
+    }
+  },
+  {
+    "id": "x03-iframe-fonts",
+    "pages": 4,
+    "blank": 0,
+    "kept": 204,
+    "chars": 267,
+    "percent": 76.404,
+    "review": [
+      2,
+      3,
+      4
+    ],
+    "warnings": 0
+  }
+]

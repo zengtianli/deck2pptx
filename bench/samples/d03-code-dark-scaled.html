@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Building Reliable LLM Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  :root { --bg: #0b1020; --fg: #e6e8ef; --muted: #8b93a7; --accent: #7c5cff; --accent2: #22d3ee; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: Inter, system-ui, sans-serif; }
+  .stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; background: var(--bg); color: var(--fg); padding: 64px 80px; box-sizing: border-box; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+  .slide.current { opacity: 1; pointer-events: auto; }
+  h1 { font-size: 64px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px; }
+  h2 { font-size: 40px; font-weight: 800; margin: 0 0 28px; }
+  .eyebrow { font-family: "JetBrains Mono", monospace; color: var(--accent2); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  pre { margin: 0; border-radius: 12px; overflow: hidden; font-size: 17px; line-height: 1.55; }
+  pre code.hljs { font-family: "JetBrains Mono", monospace; padding: 24px 28px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(124,92,255,.18); color: #c4b5fd; font-size: 14px; margin-right: 8px; font-family: "JetBrains Mono", monospace; }
+  ul { font-size: 24px; line-height: 1.7; padding-left: 28px; }
+  li::marker { color: var(--accent); }
+  .glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(124,92,255,.35), transparent 60%); right: -150px; top: -200px; }
+  .footer { position: absolute; bottom: 28px; left: 80px; right: 80px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+  .callout { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 20px 24px; background: rgba(255,255,255,.03); font-size: 20px; line-height: 1.5; }
+  .callout b { color: var(--accent2); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <section class="slide current">
+    <div class="glow"></div>
+    <div style="margin-top:180px">
+      <div class="eyebrow">Engineering Talk · 2025</div>
+      <h1>Building Reliable<br>LLM Agents</h1>
+      <p class="muted" style="font-size:22px">Tool calls, retries, and the boring parts that matter</p>
+    </div>
+    <div class="footer"><span>@yourname</span><span>01</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">The problem</div>
+    <h2>Agents fail in boring ways</h2>
+    <ul>
+      <li>Malformed tool arguments (≈ 4% of calls in our logs)</li>
+      <li>Timeouts on slow upstream APIs</li>
+      <li>Loops: the same tool called 30+ times</li>
+      <li>Silent truncation when context fills up</li>
+    </ul>
+    <div class="footer"><span>Building Reliable LLM Agents</span><span>02</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Pattern 1</div>
+    <h2>Validate every tool call</h2>
+    <div class="cols">
+<pre><code class="language-python">from pydantic import BaseModel, ValidationError
+
+class SearchArgs(BaseModel):
+    query: str
+    top_k: int = 5
+
+def run_tool(name: str, raw: dict):
+    try:
+        args = SearchArgs(**raw)
+    except ValidationError as e:
+        # send the error back to the model
+        return {"error": e.errors()}
+    return search(args.query, args.top_k)</code></pre>
+      <div class="callout">Return the <b>validation error</b> to the model instead of raising. Most models fix the call on the next turn.<br><br><span class="pill">pydantic</span><span class="pill">json-schema</span></div>
+    </div>
+    <div class="footer"><span>Building Reliable LLM Agents</span><span>03</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Pattern 2</div>
+    <h2>Budget the loop</h2>
+<pre><code class="language-typescript">const MAX_STEPS = 12;
+for (let step = 0; step &lt; MAX_STEPS; step++) {
+  const reply = await model.generate(messages, { tools });
+  if (reply.stopReason !== "tool_use") return reply.text;
+  const results = await Promise.all(reply.toolCalls.map(callWithTimeout));
+  messages.push(reply.asMessage(), ...results.map(toToolResult));
+}
+throw new Error(`agent exceeded ${MAX_STEPS} steps`);</code></pre>
+    <p class="muted" style="font-size:20px;margin-top:24px">Hard caps beat clever heuristics. Log the step count, alert on p99.</p>
+    <div class="footer"><span>Building Reliable LLM Agents</span><span>04</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Pattern 3</div>
+    <h2>Retries with jitter</h2>
+    <div class="cols">
+<pre><code class="language-bash">$ curl -sS https://api.example.com/v1/run \
+    -H "Authorization: Bearer $TOKEN" \
+    -d '{"input": "hello"}' \
+  || sleep $((RANDOM % 5)) && retry</code></pre>
+      <ul style="font-size:22px">
+        <li>Retry 429 / 5xx only</li>
+        <li>Exponential backoff, full jitter</li>
+        <li>Idempotency keys for side effects</li>
+      </ul>
+    </div>
+    <div class="footer"><span>Building Reliable LLM Agents</span><span>05</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="glow" style="left:-200px;top:auto;bottom:-250px"></div>
+    <div style="margin-top:200px;text-align:center">
+      <h1>Thanks!</h1>
+      <p class="muted" style="font-size:22px">slides &amp; code: github.com/yourname/reliable-agents</p>
+    </div>
+  </section>
+</div>
+<script>
+  hljs.highlightAll();
+  const slides = [...document.querySelectorAll('.slide')];
+  let idx = 0;
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    document.getElementById('stage').style.transform = `scale(${s})`;
+  }
+  function show(n) {
+    slides[idx].classList.remove('current');
+    idx = (n + slides.length) % slides.length;
+    slides[idx].classList.add('current');
+    location.hash = idx + 1;
+  }
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', ' '].includes(e.key)) show(idx + 1);
+    if (['ArrowLeft', 'ArrowUp'].includes(e.key)) show(idx - 1);
+  });
+  if (location.hash) show(parseInt(location.hash.slice(1)) - 1);
+</script>
+</body>
+</html>

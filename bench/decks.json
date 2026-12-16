@@ -1,0 +1,333 @@
+[
+  {
+    "id": "01",
+    "repo": "LearnPrompt/humanize-ppt",
+    "path": "docs/showcase/codex-guizang-black-white/index.html",
+    "sha256": "38fd615b1fd4931729f081951e2881f8647dc8b7254d7f6cebbf247b1d6b1d18",
+    "commit": "282ce697950e0288bd95bb3eee11ba9c76a190c8",
+    "base": "https://cdn.jsdelivr.net/gh/LearnPrompt/humanize-ppt@main/docs/showcase/codex-guizang-black-white/",
+    "pages": 16
+  },
+  {
+    "id": "02",
+    "repo": "LearnPrompt/humanize-ppt",
+    "path": "docs/showcase/hermes-agent-mastery/ppt/index.html",
+    "sha256": "4b37c62cc2712cf2bf85b71f92775f83edb4ebec7a86d9d3a45d611df81c8af9",
+    "commit": "a2e7a173bc6b843683288b12b655e0141d5e29bb",
+    "base": "https://cdn.jsdelivr.net/gh/LearnPrompt/humanize-ppt@main/docs/showcase/hermes-agent-mastery/ppt/",
+    "pages": 8
+  },
+  {
+    "id": "03",
+    "repo": "LearnPrompt/humanize-ppt",
+    "path": "examples/03-codex-guizang-native-ink-classic/index.html",
+    "sha256": "177745fc3e5cda6203683424a4655598be06fbf86f352120df687fcda713a38d",
+    "commit": "b35be741f6cb323cab15c746d909400883515e7c",
+    "base": "https://cdn.jsdelivr.net/gh/LearnPrompt/humanize-ppt@main/examples/03-codex-guizang-native-ink-classic/",
+    "pages": 10
+  },
+  {
+    "id": "05",
+    "repo": "maverickgao8848/mav-slide-craft-skill",
+    "path": "examples/demo-guizang-magazine.html",
+    "sha256": "b9638c76a030c7ab4313694279a058a5e819a2b4c998a0b44469f61a3e71177d",
+    "commit": "41e37becee56284f6758ef75b910c3aa763836ca",
+    "base": "https://cdn.jsdelivr.net/gh/maverickgao8848/mav-slide-craft-skill@main/examples/",
+    "pages": 5
+  },
+  {
+    "id": "06",
+    "repo": "forestrain-git/AI-Report",
+    "path": "ppt/html-deck/AI宣讲-归藏墨水版.html",
+    "sha256": "45332eb9ee0f3c2f8ef3f1c86e9af111ff3e737d5b715def6d994fca71404d04",
+    "commit": "785355c893cf726f1037b496aea7dc354e30d6ef",
+    "base": "https://cdn.jsdelivr.net/gh/forestrain-git/AI-Report@main/ppt/html-deck/",
+    "pages": 31
+  },
+  {
+    "id": "07",
+    "repo": "yuzycheng/HTML-Editor",
+    "path": "docs/intro-swiss.html",
+    "sha256": "ba75780c36fab3128881d3937566a6778568c6fa0f5a7c5c2c0caf4e11c45860",
+    "commit": "8f282da19dc9e0cb95052f4921f0f5f12a167846",
+    "base": "https://cdn.jsdelivr.net/gh/yuzycheng/HTML-Editor@main/docs/",
+    "pages": 10
+  },
+  {
+    "id": "09",
+    "repo": "wxichen/aicode-plugins",
+    "path": "guizang-design/assets/examples/ppt-magazine/index.html",
+    "sha256": "24f70bccab1cce1596150e9304b0f5d7295dc7b7a85ad75c201f9bd82443ec1a",
+    "commit": "c7bdc01e110093fd3f26f7864d0aa25cd4d1f1b0",
+    "base": "https://cdn.jsdelivr.net/gh/wxichen/aicode-plugins@main/guizang-design/assets/examples/ppt-magazine/",
+    "pages": 8
+  },
+  {
+    "id": "10",
+    "repo": "imsai-sh/ai-html-ppt",
+    "path": "demos/max/coffee.html",
+    "sha256": "35db9fe0db95c78ae6befd1e86d84086ca085eb1eab17d7366b14c7bf2f2c790",
+    "commit": "f166eb1d4de9eb37e24ed1ec562245d3971a5372",
+    "base": "https://cdn.jsdelivr.net/gh/imsai-sh/ai-html-ppt@main/demos/max/",
+    "pages": 27
+  },
+  {
+    "id": "11",
+    "repo": "imsai-sh/ai-html-ppt",
+    "path": "demos/max/review.html",
+    "sha256": "c8d78490e7cd9ff98f05d09fd3afd0d1346ec14e860aa566062754235012fe65",
+    "commit": "f166eb1d4de9eb37e24ed1ec562245d3971a5372",
+    "base": "https://cdn.jsdelivr.net/gh/imsai-sh/ai-html-ppt@main/demos/max/",
+    "pages": 28
+  },
+  {
+    "id": "12",
+    "repo": "archlizheng/frontend-slides-editable",
+    "path": "examples/demos/frontend-slides-editable-readme-demo.html",
+    "sha256": "aae1b97879c3dd1d2e0d6a628f46be36c836c33ba2cbc244c7456225f57912f9",
+    "commit": "5519986827c991cb0ed9b216770ad2ae4b273987",
+    "base": "https://cdn.jsdelivr.net/gh/archlizheng/frontend-slides-editable@main/examples/demos/",
+    "pages": 8
+  },
+  {
+    "id": "13",
+    "repo": "archlizheng/frontend-slides-editable",
+    "path": "examples/frontend-slides-editable-skill-intro-bilingual.html",
+    "sha256": "e7209c766342cdf8f014eb00c48f8865b5307299b8a4ee11ad4b6859b0bb5680",
+    "commit": "d1201bceddcb85fe62b04c9b343418b361a4f772",
+    "base": "https://cdn.jsdelivr.net/gh/archlizheng/frontend-slides-editable@main/examples/",
+    "pages": 10
+  },
+  {
+    "id": "14",
+    "repo": "amfabsan/GESTIO",
+    "path": "presentacion/muestra-frontend-slides.html",
+    "sha256": "3b9983cffb8e21949bc21e75326c3fb618b1c936bf04ebcdae0a30221252eb9e",
+    "commit": "541f508c45e766c51099a59b98f9836f34e95a9a",
+    "base": "https://cdn.jsdelivr.net/gh/amfabsan/GESTIO@master/presentacion/",
+    "pages": 3
+  },
+  {
+    "id": "15",
+    "repo": "brycewang-stanford/many-ppt-skills",
+    "path": "benchmark/results/run-01/frontend-slides/02-quarterly-review/deck.html",
+    "sha256": "f4c0f6580d29f96efe13e876f1da60a2bc89ebce2283d8bbfb7f05e22805bfd2",
+    "commit": "27a824400f7ac537dd652645deeace9bea0a32e6",
+    "base": "https://cdn.jsdelivr.net/gh/brycewang-stanford/many-ppt-skills@main/benchmark/results/run-01/frontend-slides/02-quarterly-review/",
+    "pages": 12
+  },
+  {
+    "id": "17",
+    "repo": "alchaincyf/huashu-design",
+    "path": "assets/showcases/ppt/ppt-takram.html",
+    "sha256": "77273fcb09a128d9fe9ef41ba38ee90ae3474640614c591ac645b5ba83812ff6",
+    "commit": "7d7bab4a8232176ec17d6f873e157ace7863b73b",
+    "base": "https://cdn.jsdelivr.net/gh/alchaincyf/huashu-design@master/assets/showcases/ppt/",
+    "pages": 1
+  },
+  {
+    "id": "18",
+    "repo": "alchaincyf/huashu-design",
+    "path": "assets/showcases/ppt/ppt-pentagram.html",
+    "sha256": "a4b9461533cdd58e339235f4dad9396a47a389f84f1f19a72d230409d1ef8b1a",
+    "commit": "7d7bab4a8232176ec17d6f873e157ace7863b73b",
+    "base": "https://cdn.jsdelivr.net/gh/alchaincyf/huashu-design@master/assets/showcases/ppt/",
+    "pages": 1
+  },
+  {
+    "id": "19",
+    "repo": "nexu-io/openmotion",
+    "path": "library/design/templates/huashu-keynote-black/example.html",
+    "sha256": "982a29fabef29528a354bc8edac72532b168df7cb775218b17b2f2cfc2c27bb2",
+    "commit": "ef577a7844b494bc5731f5a9072fd278e8631ce0",
+    "base": "https://cdn.jsdelivr.net/gh/nexu-io/openmotion@main/library/design/templates/huashu-keynote-black/",
+    "pages": 11
+  },
+  {
+    "id": "20",
+    "repo": "nexu-io/openmotion",
+    "path": "library/design/templates/huashu-pentagram-grid/example.html",
+    "sha256": "8e57f39e05d05cf862a08c8ba6c273776a7dd481def81da57d848cb350f5eeb3",
+    "commit": "ef577a7844b494bc5731f5a9072fd278e8631ce0",
+    "base": "https://cdn.jsdelivr.net/gh/nexu-io/openmotion@main/library/design/templates/huashu-pentagram-grid/",
+    "pages": 10
+  },
+  {
+    "id": "21",
+    "repo": "studio-yebisu/yaoyorozu-ai-toolbox-slides",
+    "path": "examples/repositories/zhongguose-showcase/index.html",
+    "sha256": "ec9a2052c060ba032069906c293b2ff84c29c8288fb0f27dabebebe956ad1c2a",
+    "commit": "599e2423aa4ddca649912eefbdf857cfb91c70f5",
+    "base": "https://cdn.jsdelivr.net/gh/studio-yebisu/yaoyorozu-ai-toolbox-slides@main/examples/repositories/zhongguose-showcase/",
+    "pages": 7
+  },
+  {
+    "id": "22",
+    "repo": "op7418/guizang-ppt-skill",
+    "path": "assets/template-swiss.html",
+    "sha256": "7e3d89f3f7f3fc2ae214e6505622917200d53bbe18de2c8b11530cabb0fdbdb0",
+    "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
+    "base": "https://cdn.jsdelivr.net/gh/op7418/guizang-ppt-skill@main/assets/",
+    "pages": 2
+  },
+  {
+    "id": "h01",
+    "repo": "nexu-io/openmotion",
+    "path": "library/design/templates/huashu-sparkline-arc/example.html",
+    "sha256": "47a1a639c283480cf44e00b38dfff2374ec6fa97540418a9f20908e05efe174f",
+    "commit": "ef577a7844b494bc5731f5a9072fd278e8631ce0",
+    "base": "https://cdn.jsdelivr.net/gh/nexu-io/openmotion@main/library/design/templates/huashu-sparkline-arc/",
+    "pages": 10
+  },
+  {
+    "id": "h02",
+    "repo": "nexu-io/openmotion",
+    "path": "library/design/templates/huashu-bento-insight/example.html",
+    "sha256": "337add6db9f36d7001416161cbd230e3adb472c1f64edf153a02b8261128046a",
+    "commit": "ef577a7844b494bc5731f5a9072fd278e8631ce0",
+    "base": "https://cdn.jsdelivr.net/gh/nexu-io/openmotion@main/library/design/templates/huashu-bento-insight/",
+    "pages": 10
+  },
+  {
+    "id": "h03",
+    "repo": "nexu-io/openmotion",
+    "path": "library/design/templates/huashu-luxe-whitespace/example.html",
+    "sha256": "60e94611cbdb1831bbf4a1b7c5809f0b1ae8b19dbc7ddea0eca3b63aa485d091",
+    "commit": "ef577a7844b494bc5731f5a9072fd278e8631ce0",
+    "base": "https://cdn.jsdelivr.net/gh/nexu-io/openmotion@main/library/design/templates/huashu-luxe-whitespace/",
+    "pages": 10
+  },
+  {
+    "id": "h04",
+    "repo": "imsai-sh/ai-html-ppt",
+    "path": "demos/tradeoff/coffee.html",
+    "sha256": "3bd017cada8a7cd1d5bb4d8de3ff761d26e081bc3767cb531be3d995fbc55d83",
+    "commit": "f166eb1d4de9eb37e24ed1ec562245d3971a5372",
+    "base": "https://cdn.jsdelivr.net/gh/imsai-sh/ai-html-ppt@main/demos/tradeoff/",
+    "pages": 28
+  },
+  {
+    "id": "h05",
+    "repo": "me-cedric/Shipyard",
+    "path": "docs/slides/html-slide-decks.html",
+    "sha256": "e545f5baab8cd232175b6e93d201ed8453b34cac55ada0804ed7a442cfd6461d",
+    "commit": "91c5ffa38cf0738ae940ffd1a80bf7fdcafab167",
+    "base": "https://cdn.jsdelivr.net/gh/me-cedric/Shipyard@main/docs/slides/",
+    "pages": 4
+  },
+  {
+    "id": "h06",
+    "repo": "huangrichao2020/pretty-skills",
+    "path": "视觉创作/zhongguose-html-skill/assets/template-zhongguose/index.html",
+    "sha256": "5d0eb7bc0810359d5cae1a051f1b694446daf40741d9459105dc878701ed3421",
+    "commit": "add2ef9c9d18e9f32bf20f007d2f87362f447fe8",
+    "base": "https://cdn.jsdelivr.net/gh/huangrichao2020/pretty-skills@main/%E8%A7%86%E8%A7%89%E5%88%9B%E4%BD%9C/zhongguose-html-skill/assets/template-zhongguose/",
+    "pages": 13
+  },
+  {
+    "id": "h07",
+    "repo": "studio-yebisu/yaoyorozu-ai-toolbox-slides",
+    "path": "skill-forks/zhongguose-ja/example/index.html",
+    "sha256": "ec9a2052c060ba032069906c293b2ff84c29c8288fb0f27dabebebe956ad1c2a",
+    "commit": "599e2423aa4ddca649912eefbdf857cfb91c70f5",
+    "base": "https://cdn.jsdelivr.net/gh/studio-yebisu/yaoyorozu-ai-toolbox-slides@main/skill-forks/zhongguose-ja/example/",
+    "pages": 7
+  },
+  {
+    "id": "h08",
+    "repo": "hakimel/reveal.js",
+    "path": "demo.html",
+    "sha256": "50cecf01b7ea14cf25af6849a67b3be0e69f91b693093059adb06305344b4631",
+    "commit": "9fa157d3796a152cf9344d25772ffdee9532fd5e",
+    "base": "https://cdn.jsdelivr.net/gh/hakimel/reveal.js@master/",
+    "pages": 41
+  },
+  {
+    "id": "h09",
+    "repo": "GoDiao/dreamcoder",
+    "path": "desktop/design-templates/critique/index.html",
+    "sha256": "e022bf659951cfe797373c06391c7d7ff9b255d0627ff232930e92983a63b57e",
+    "commit": "3297febc5336448d3cad5ccb57d00f48dc5ff878",
+    "base": "https://cdn.jsdelivr.net/gh/GoDiao/dreamcoder@main/desktop/design-templates/critique/",
+    "pages": 5
+  },
+  {
+    "id": "h10",
+    "repo": "op7418/guizang-ppt-skill",
+    "path": "assets/template.html",
+    "sha256": "19d985aa37c437c9b792b9cbf14049e50414cdc0b1ebb20ff1544e08d2ccc666",
+    "commit": "93d21bf4a73a851907a6eb00acbf30618236667a",
+    "base": "https://cdn.jsdelivr.net/gh/op7418/guizang-ppt-skill@main/assets/",
+    "pages": 0
+  },
+  {
+    "id": "d01-claude-tailwind-nav",
+    "pages": 7,
+    "selector": ".slide"
+  },
+  {
+    "id": "d02-chartjs-scroll",
+    "pages": 5,
+    "selector": "section"
+  },
+  {
+    "id": "d03-code-dark-scaled",
+    "pages": 6,
+    "selector": ".slide"
+  },
+  {
+    "id": "d04-revealjs",
+    "pages": 10,
+    "selector": "section"
+  },
+  {
+    "id": "d05-chatgpt-scroll-table",
+    "pages": 6,
+    "selector": ".slide"
+  },
+  {
+    "id": "d06-poster-absolute",
+    "pages": 5,
+    "selector": ".slide"
+  },
+  {
+    "id": "d07-glass-dark-fa",
+    "pages": 5,
+    "selector": ".slide"
+  },
+  {
+    "id": "d08-images",
+    "pages": 6,
+    "selector": "section"
+  },
+  {
+    "id": "d09-svg-mermaid",
+    "pages": 5,
+    "selector": ".slide"
+  },
+  {
+    "id": "d10-bento-track",
+    "pages": 5,
+    "selector": ".slide"
+  },
+  {
+    "id": "d11-katex-academic",
+    "pages": 5,
+    "selector": ".slide"
+  },
+  {
+    "id": "x01-long-overflow",
+    "pages": 4,
+    "selector": null
+  },
+  {
+    "id": "x02-animations",
+    "pages": 4,
+    "selector": "section"
+  },
+  {
+    "id": "x03-iframe-fonts",
+    "pages": 4,
+    "selector": null
+  }
+]
